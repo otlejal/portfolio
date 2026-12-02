@@ -573,12 +573,23 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 
 /* ============ project catalog ============ */
 html,body{touch-action:pan-x pan-y}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(20px,4vw,44px);align-items:center;padding:clamp(18px,4vw,34px) 0 clamp(26px,4vw,40px)}
+.hero{padding:clamp(18px,4vw,34px) 0 clamp(26px,4vw,40px)}
+.hero-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(20px,4vw,44px);align-items:center}
 .eyebrow{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
 .hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.5rem,7vw,3.8rem);line-height:.96;letter-spacing:-.045em;margin:0 0 14px;color:var(--ink)}
 .hero-role{font-family:var(--font-display);font-size:clamp(1rem,2.2vw,1.28rem);font-weight:500;color:var(--ink-2);margin:0 0 14px;line-height:1.35}
+.hero .brandblock{margin:18px 0 24px}
+.hero-details{max-width:none}
 .hero-lead{max-width:56ch;font-size:.95rem;line-height:1.65;color:var(--muted);margin:0 0 22px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.hero-contacts-wrap{max-width:520px;border:1px solid var(--glass-brd);border-radius:16px;overflow:hidden;background-color:var(--glass);background-image:var(--sheen);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);box-shadow:var(--glass-shadow),var(--glass-inset)}
+.hero-contacts{width:100%;border-collapse:collapse}
+.hero-contacts th,.hero-contacts td{padding:9px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:.82rem;vertical-align:middle}
+.hero-contacts tr:last-child th,.hero-contacts tr:last-child td{border-bottom:0}
+.hero-contacts th{width:96px;font-family:var(--font-mono);font-size:.55rem;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.hero-contacts td a{color:var(--ink);text-decoration:none;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.hero-contacts td a:hover{color:var(--accent);border-color:var(--accent-border)}
+.hero-contacts .arrow{width:22px;text-align:right;padding-left:0;color:var(--muted);font-size:.8rem}
 .btn{
   display:inline-flex;align-items:center;gap:8px;
   font-family:var(--font-display);font-size:.86rem;font-weight:500;
@@ -592,7 +603,7 @@ html,body{touch-action:pan-x pan-y}
 .btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
 .btn.ghost{background-color:var(--glass);background-image:var(--sheen);color:var(--ink);border-color:var(--glass-brd);box-shadow:var(--glass-inset);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost)}
 .btn.small{padding:9px 14px;font-size:.78rem}
-.hero-photo{justify-self:end;width:100%;max-width:220px}
+.hero-photo{justify-self:start;width:100%;max-width:220px}
 .hero-photo img{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--glass-brd);box-shadow:var(--glass-shadow);object-fit:cover}
 
 .brandblock{
@@ -688,9 +699,9 @@ dialog{overflow:hidden}
 .lb-tools [data-zoom="reset"]{font-family:var(--font-mono);font-size:10px;font-weight:400;letter-spacing:.05em;color:rgba(255,255,255,.72)}
 
 @media (max-width:680px){
-  .hero{grid-template-columns:1fr;gap:18px;padding-bottom:clamp(22px,5vw,32px)}
-  .hero-photo{order:-1;justify-self:start;max-width:116px}
-  .hero-photo img{border-radius:24px}
+  .hero{padding-bottom:clamp(22px,5vw,32px)}
+  .hero-body{grid-template-columns:1fr;gap:18px}
+  .hero-photo{display:none}
   .hero h1{font-size:clamp(2.4rem,12vw,3.6rem)}
   .brandblock{flex-direction:column;align-items:flex-start;gap:16px}
   .brand-side{align-items:flex-start}
@@ -767,13 +778,12 @@ dialog{overflow:hidden}
       <img src="assets/photo-160.webp" alt="" width="38" height="38">
       <span>
         <b>Артур Шатравка</b>
-        <span class="hd-status">сооснователь TECHNOTRONIKA</span>
+        <span class="hd-status">ИТ-специалист полного цикла</span>
       </span>
     </a>
 
     <nav class="chapters" aria-label="Разделы">
       <a href="#projects">проекты</a>
-      <a href="#technotronika">технотроника</a>
       <a href="#contacts">контакты</a>
     </nav>
 
@@ -790,30 +800,35 @@ dialog{overflow:hidden}
   <div class="thread-in">
 
     <section class="hero">
-      <div class="hero-txt">
+      <div class="hero-head">
         <p class="eyebrow">Калининград · МСК+1</p>
         <h1>Артур Шатравка</h1>
-        <p class="hero-role">ИТ-специалист полного цикла · сооснователь TECHNOTRONIKA</p>
-        <p class="hero-lead">Десять лет строю и веду техническую сторону бизнеса: инфраструктура, код, безопасность и процессы. Ниже — проекты, которые я сделал и продолжаю вести.</p>
-        <div class="hero-actions">
-          <a class="btn" href="#projects">Смотреть проекты <span aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="https://t.me/otlejal" target="_blank" rel="noopener">Telegram</a>
+        <p class="hero-role">ИТ-специалист полного цикла</p>
+      </div>
+      <section class="brandblock" id="technotronika">
+        <div class="brand-main">
+          <p class="eyebrow">Сооснователь</p>
+          <div class="brand-word">TECHNOTRONIKA</div>
+          <p class="brand-lead">Делаем будущее — и продукты, которые работают каждый день.</p>
         </div>
-      </div>
-      <div class="hero-photo">
-        <img src="assets/photo.webp" alt="Артур Шатравка" width="800" height="800">
-      </div>
-    </section>
-
-    <section class="brandblock" id="technotronika">
-      <div class="brand-main">
-        <p class="eyebrow">Сооснователь</p>
-        <div class="brand-word">TECHNOTRONIKA</div>
-        <p class="brand-lead">Делаем будущее — и продукты, которые работают каждый день.</p>
-      </div>
-      <div class="brand-side">
-        <a class="btn small" href="https://dentacrm.technotronika.com/" target="_blank" rel="noopener">DENTA.CRM <span aria-hidden="true">→</span></a>
-        <span class="brand-note">CRM для стоматологий · 2 клиники</span>
+      </section>
+      <div class="hero-body">
+        <div class="hero-photo">
+          <img src="assets/photo.webp" alt="Артур Шатравка" width="800" height="800">
+        </div>
+        <div class="hero-details">
+          <p class="hero-lead">Десять лет строю и веду техническую сторону бизнеса: инфраструктура, код, безопасность и процессы. Ниже — контакты и проекты, которые я сделал и продолжаю вести.</p>
+          <div class="hero-contacts-wrap">
+            <table class="hero-contacts" aria-label="Контакты">
+              <tbody>
+                <tr><th scope="row">Telegram</th><td><a href="https://t.me/otlejal" target="_blank" rel="noopener">@otlejal</a></td><td class="arrow" aria-hidden="true">↗</td></tr>
+                <tr><th scope="row">E-mail</th><td><a href="mailto:otlejal@yandex.ru">otlejal@yandex.ru</a></td><td class="arrow" aria-hidden="true">↗</td></tr>
+                <tr><th scope="row">Телефон</th><td><a href="tel:+79118562459">+7 911 856-24-59</a></td><td class="arrow" aria-hidden="true">↗</td></tr>
+                <tr><th scope="row">GitHub</th><td><a href="https://github.com/otlejal" target="_blank" rel="noopener">github.com/otlejal</a></td><td class="arrow" aria-hidden="true">↗</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -824,6 +839,16 @@ dialog{overflow:hidden}
       </div>
 
       <div class="grid">
+        <button class="card card--wide" data-open="p4" type="button" aria-haspopup="dialog">
+          <span class="card-cover"><img src="assets/skrepka-after-desktop.webp" alt="" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-kicker">«Скрепка» · 2016 — сейчас</span>
+            <span class="card-title">Технический контур сети</span>
+            <span class="card-desc">Четыре магазина, шесть касс, видеонаблюдение и новый сайт сети.</span>
+            <span class="card-tags"><span>инфраструктура</span><span>10 лет</span><span>сайт</span></span>
+          </span>
+        </button>
+
         <button class="card card--wide" data-open="p3" type="button" aria-haspopup="dialog">
           <span class="card-cover"><img src="assets/denta-schedule.webp" alt="" loading="lazy"></span>
           <span class="card-body">
@@ -844,16 +869,6 @@ dialog{overflow:hidden}
           </span>
         </button>
 
-        <button class="card" data-open="p4" type="button" aria-haspopup="dialog">
-          <span class="card-cover"><img src="assets/skrepka-after-desktop.webp" alt="" loading="lazy"></span>
-          <span class="card-body">
-            <span class="card-kicker">«Скрепка» · 2016 — сейчас</span>
-            <span class="card-title">Технический контур сети</span>
-            <span class="card-desc">Четыре магазина, шесть касс, видеонаблюдение и новый сайт сети.</span>
-            <span class="card-tags"><span>инфраструктура</span><span>10 лет</span><span>сайт</span></span>
-          </span>
-        </button>
-
         <button class="card" data-open="p1" type="button" aria-haspopup="dialog">
           <span class="card-cover"><img src="assets/lecture-helper.webp" alt="" loading="lazy"></span>
           <span class="card-body">
@@ -864,7 +879,7 @@ dialog{overflow:hidden}
           </span>
         </button>
 
-        <button class="card card--wide" data-open="p6" type="button" aria-haspopup="dialog">
+        <button class="card" data-open="p6" type="button" aria-haspopup="dialog">
           <span class="card-cover"><img src="assets/shinamobil-site.webp" alt="" loading="lazy"></span>
           <span class="card-body">
             <span class="card-kicker">Локальный бизнес</span>
