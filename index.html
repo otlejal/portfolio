@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Артур Шатравка — ИТ-специалист полного цикла</title>
-<meta name="description" content="Резюме Артура Шатравки в виде переписки. 10 лет в ИТ: инфраструктура, разработка, информационная безопасность, видеонаблюдение. Калининград.">
+<title>Артур Шатравка — проекты и кейсы</title>
+<meta name="description" content="Портфолио Артура Шатравки: инфраструктура, разработка, безопасность и ИИ-агенты. Сооснователь TECHNOTRONIKA. Калининград.">
+<link rel="canonical" href="https://otlejal.github.io/portfolio/">
 <meta name="theme-color" content="#DDE5F3" id="themeColor">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Артур Шатравка — ИТ-специалист полного цикла">
-<meta property="og:description" content="Резюме в виде переписки: 10 лет в ИТ, от кабеля до продакшена.">
+<meta property="og:title" content="Артур Шатравка — проекты и кейсы">
+<meta property="og:description" content="Шесть проектов: от технического контура сети до CRM для стоматологий и кабинета преподавателя поверх Omni.">
+<meta property="og:url" content="https://otlejal.github.io/portfolio/">
+<meta property="og:image" content="https://otlejal.github.io/portfolio/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=&#39;http://www.w3.org/2000/svg&#39; viewBox=&#39;0 0 64 64&#39;%3E%3Crect width=&#39;64&#39; height=&#39;64&#39; rx=&#39;14&#39; fill=&#39;%2313151A&#39;/%3E%3Ctext x=&#39;32&#39; y=&#39;45&#39; font-family=&#39;Helvetica,Arial,sans-serif&#39; font-size=&#39;34&#39; font-weight=&#39;700&#39; fill=&#39;%23FAFAF7&#39; text-anchor=&#39;middle&#39;%3E%D0%A8%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/photo.jpg">
+<link rel="preload" as="image" href="assets/photo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -567,6 +571,141 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
   .act{display:none}
 }
 
+/* ============ project catalog ============ */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(20px,4vw,44px);align-items:center;padding:clamp(18px,4vw,34px) 0 clamp(26px,4vw,40px)}
+.eyebrow{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+.hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.5rem,7vw,3.8rem);line-height:.96;letter-spacing:-.045em;margin:0 0 14px;color:var(--ink)}
+.hero-role{font-family:var(--font-display);font-size:clamp(1rem,2.2vw,1.28rem);font-weight:500;color:var(--ink-2);margin:0 0 14px;line-height:1.35}
+.hero-lead{max-width:56ch;font-size:.95rem;line-height:1.65;color:var(--muted);margin:0 0 22px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-display);font-size:.86rem;font-weight:500;
+  padding:11px 18px;border-radius:999px;text-decoration:none;cursor:pointer;
+  background:var(--accent);color:#fff;border:1px solid transparent;
+  box-shadow:0 12px 26px -14px rgba(29,63,204,.8),inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .2s,filter .2s,background .2s,border-color .2s,color .2s;
+}
+:root[data-theme="dark"] .btn{color:#0A0C12;box-shadow:0 12px 26px -14px rgba(120,145,255,.6),inset 0 1px 0 rgba(255,255,255,.5)}
+:root[data-theme="dark"] .btn.ghost{color:var(--ink)}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn.ghost{background-color:var(--glass);background-image:var(--sheen);color:var(--ink);border-color:var(--glass-brd);box-shadow:var(--glass-inset);backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost)}
+.btn.small{padding:9px 14px;font-size:.78rem}
+.hero-photo{justify-self:end;width:100%;max-width:220px}
+.hero-photo img{display:block;width:100%;height:auto;border-radius:28px;border:1px solid var(--glass-brd);box-shadow:var(--glass-shadow);object-fit:cover}
+
+.brandblock{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:clamp(20px,3.4vw,30px);
+  border:1px solid var(--glass-brd);border-radius:24px;
+  background-color:var(--glass);background-image:var(--sheen);
+  backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);
+  box-shadow:var(--glass-shadow),var(--glass-inset);
+  margin:0 0 clamp(30px,5vw,46px);
+}
+.brand-main{min-width:0}
+.brand-word{font-family:var(--font-display);font-weight:600;font-size:clamp(1.7rem,4vw,2.55rem);letter-spacing:-.035em;line-height:1.05;color:var(--ink)}
+.brand-lead{margin:8px 0 0;color:var(--muted);font-size:.92rem;line-height:1.55;max-width:46ch}
+.brand-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.brand-note{font-family:var(--font-mono);font-size:.55rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:right}
+
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:12px;margin:0 0 18px}
+.section-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,3.4vw,2rem);letter-spacing:-.03em;margin:0;color:var(--ink)}
+.section-count{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{
+  display:flex;flex-direction:column;text-align:left;padding:0;margin:0;
+  font:inherit;color:inherit;cursor:pointer;overflow:hidden;
+  -webkit-appearance:none;appearance:none;
+  border:1px solid var(--glass-brd);border-radius:20px;
+  background-color:var(--glass);background-image:var(--sheen);
+  backdrop-filter:var(--frost);-webkit-backdrop-filter:var(--frost);
+  box-shadow:var(--glass-shadow),var(--glass-inset);
+  transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s;
+}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--accent-border);box-shadow:0 30px 60px -30px rgba(16,26,50,.6),var(--glass-inset)}
+.card:focus-visible{outline:none;box-shadow:0 0 0 3px var(--accent-soft),0 30px 60px -30px rgba(16,26,50,.6),var(--glass-inset)}
+.card-cover{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--img-bg);border-bottom:1px solid var(--line)}
+.card-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .card-cover img{transform:scale(1.035)}
+.card-body{display:flex;flex-direction:column;gap:7px;padding:15px 16px 17px}
+.card-kicker{font-family:var(--font-mono);font-size:.54rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card-title{font-family:var(--font-display);font-weight:600;font-size:1.12rem;letter-spacing:-.015em;line-height:1.2;color:var(--ink)}
+.card-desc{font-size:.84rem;line-height:1.5;color:var(--ink-2)}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.card-tags span{font-family:var(--font-mono);font-size:.5rem;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:999px;padding:2px 7px}
+
+.composer.contact{max-width:none;margin:0;padding:0;padding-top:clamp(34px,5vw,52px)}
+#projects,#technotronika,#contacts{scroll-margin-top:84px}
+
+/* telegra.ph-style case article */
+dialog[open]{display:flex;flex-direction:column}
+dialog{overflow:hidden}
+.dlg-head{flex:none}
+.dlg-head.has-cover{padding:0}
+.case-cover{margin:0;aspect-ratio:16/7;overflow:hidden;background:var(--img-bg);border-bottom:1px solid var(--line)}
+.case-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.case-headin{padding:clamp(18px,3.4vw,28px) clamp(22px,4vw,34px) 0}
+.dlg-head.has-cover h3{font-size:clamp(1.5rem,3.4vw,2rem);padding-right:0;letter-spacing:-.03em}
+.case-lead{margin:10px 0 0;color:var(--ink-2);font-size:.96rem;line-height:1.62}
+.dlg-head.has-cover .dlg-close{z-index:2;background-color:rgba(8,10,16,.55);color:#fff;border-color:rgba(255,255,255,.28)}
+.dlg-head.has-cover .dlg-close:hover{background-color:#fff;color:#0A0C12}
+.dlg-body{flex:1;min-height:0;max-height:none;overflow:auto}
+.dlg-body h4{margin-top:24px}
+.dlg-body p{font-size:.96rem;line-height:1.66}
+.dlg-body li{font-size:.96rem;line-height:1.62}
+
+.case-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 18px}
+.case-gallery--stack{grid-template-columns:1fr}
+.case-gallery figure{margin:0;padding:0}
+.case-gallery img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
+.case-gallery .m img{max-width:170px;margin:0 auto}
+.case-gallery figcaption{display:flex;align-items:center;gap:6px;margin-top:5px;font-family:var(--font-mono);font-size:.52rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.case-gallery figcaption b{font-weight:500;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border);border-radius:999px;padding:1px 6px}
+.case-table-wrap{overflow:auto;margin:12px 0 18px}
+.case-table{width:100%;min-width:520px;border-collapse:collapse;font-size:.84rem}
+.case-table th,.case-table td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.case-table th{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
+.case-table td{color:var(--ink-2)}
+.case-table td:first-child{color:var(--muted);white-space:nowrap}
+
+@media (max-width:680px){
+  .hero{grid-template-columns:1fr;gap:18px;padding-bottom:clamp(22px,5vw,32px)}
+  .hero-photo{order:-1;justify-self:start;max-width:116px}
+  .hero-photo img{border-radius:24px}
+  .hero h1{font-size:clamp(2.4rem,12vw,3.6rem)}
+  .brandblock{flex-direction:column;align-items:flex-start;gap:16px}
+  .brand-side{align-items:flex-start}
+  .brand-note{text-align:left}
+  .grid{grid-template-columns:1fr}
+  .case-gallery{grid-template-columns:1fr}
+  .case-gallery .m{max-width:190px}
+  .case-table{min-width:0;font-size:.74rem}
+  .case-table th,.case-table td{padding:6px 7px}
+  .case-table td:first-child{white-space:normal}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.card-cover img,.btn{transition:none}
+  .card:hover{transform:none}
+  .card:hover .card-cover img{transform:none}
+}
+
+/* featured first project */
+.grid .card--wide{grid-column:1/-1;flex-direction:row}
+.grid .card--wide .card-cover{flex:0 0 52%;aspect-ratio:16/9;align-self:flex-start;border-bottom:0;border-right:1px solid var(--line)}
+.grid .card--wide .card-cover img{min-height:0}
+.grid .card--wide .card-body{flex:1;justify-content:center;padding:24px 26px}
+.grid .card--wide .card-title{font-size:1.5rem}
+.grid .card--wide .card-desc{font-size:.92rem;max-width:52ch}
+@media (max-width:680px){
+  .grid .card--wide{flex-direction:column}
+  .grid .card--wide .card-cover{flex:none;aspect-ratio:16/9;border-right:0;border-bottom:1px solid var(--line)}
+  .grid .card--wide .card-cover img{min-height:0}
+  .grid .card--wide .card-body{padding:15px 16px 17px}
+  .grid .card--wide .card-title{font-size:1.12rem}
+}
+
 </style>
 <script>
 /* тема до первой отрисовки — без вспышки */
@@ -583,6 +722,20 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
   if (m) m.setAttribute("content", t === "dark" ? "#06070A" : "#DDE5F3");
 })();
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Артур Шатравка",
+  "alternateName": "Artur Shatravka",
+  "jobTitle": "ИТ-специалист полного цикла",
+  "worksFor": { "@type": "Organization", "name": "TECHNOTRONIKA" },
+  "url": "https://otlejal.github.io/portfolio/",
+  "email": "mailto:otlejal@yandex.ru",
+  "address": { "@type": "PostalAddress", "addressLocality": "Калининград", "addressCountry": "RU" },
+  "sameAs": ["https://github.com/otlejal", "https://t.me/otlejal"]
+}
+</script>
 </head>
 <body>
 
@@ -592,26 +745,24 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 <header class="hd">
   <div class="hd-in">
     <a class="hd-who" href="#top">
-      <img src="assets/photo.jpg" alt="" width="38" height="38">
+      <img src="assets/photo-160.webp" alt="" width="38" height="38">
       <span>
         <b>Артур Шатравка</b>
-        <span class="hd-status"><span class="dot" aria-hidden="true"></span>открыт к предложениям</span>
+        <span class="hd-status">сооснователь TECHNOTRONIKA</span>
       </span>
     </a>
 
-    <nav class="chapters" aria-label="Разделы переписки">
-      <a href="#y2016">2016</a>
-      <a href="#y2019">2019</a>
-      <a href="#y2021">2021</a>
-      <a href="#y2023">2023</a>
-      <a href="#now">сейчас</a>
+    <nav class="chapters" aria-label="Разделы">
+      <a href="#projects">проекты</a>
+      <a href="#technotronika">технотроника</a>
+      <a href="#contacts">контакты</a>
     </nav>
 
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему">
       <svg class="tm-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4l1.4-1.4M18 6l1.4-1.4"></path></svg>
       <svg class="tm-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"></path></svg>
     </button>
-    <div class="bar" role="progressbar" aria-label="Прогресс переписки" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
+    <div class="bar" role="progressbar" aria-label="Прогресс страницы" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="bar"></i></div>
   </div>
 </header>
 
@@ -619,357 +770,108 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 <div class="thread" id="top">
   <div class="thread-in">
 
-    <div class="group v first">
-      <div class="stack">
-        <div class="msg v"><p>Привет. Ты правда можешь вести весь бизнес, а также закрывать и инфраструктуру, и разработку, и безопасность?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" id="boot" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="Артур Шатравка" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Привет. Я Артур Шатравка — ИТ-специалист полного цикла. Калининград, 26 лет, в ИТ десять лет.</p>
-        </div>
-        <div class="msg a attach" data-send="контакт">
-          <div class="pc">
-            <div class="pc-top">
-              <img src="assets/photo.jpg" alt="Артур Шатравка" width="84" height="84">
-              <div class="pc-txt">
-                <b>Артур Шатравка</b>
-                <span>ИТ-специалист полного цикла</span>
-                <span class="pc-m">Калининград · МСК+1<br>полная занятость или проекты</span>
-              </div>
-            </div>
-            <div class="pc-contacts">
-              <a class="pc-row" href="https://t.me/otlejal" target="_blank" rel="noopener">
-                <span class="pc-k">Telegram</span>
-                <span class="pc-v">@otlejal</span>
-                <span class="pc-a" aria-hidden="true">↗</span>
-              </a>
-              <a class="pc-row" href="mailto:otlejal@yandex.ru">
-                <span class="pc-k">E-mail</span>
-                <span class="pc-v">otlejal@yandex.ru</span>
-                <span class="pc-a" aria-hidden="true">↗</span>
-              </a>
-              <a class="pc-row" href="tel:+79118562459">
-                <span class="pc-k">Телефон</span>
-                <span class="pc-v">+7 911 856-24-59</span>
-                <span class="pc-a" aria-hidden="true">↗</span>
-              </a>
-              <a class="pc-row" href="https://github.com/otlejal" target="_blank" rel="noopener">
-                <span class="pc-k">GitHub</span>
-                <span class="pc-v">github.com/otlejal</span>
-                <span class="pc-a" aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="msg a">
-          <p>Да. От кабеля и сервера до интерфейса и регламента. Обычно на такую задачу берут трёх человек: админа, разработчика и безопасника. Я закрываю весь контур и отвечаю за результат целиком.</p>
-          <div class="chips">
-            <span class="chip">инфраструктура</span>
-            <span class="chip">разработка</span>
-            <span class="chip">безопасность</span>
-            <span class="chip">процессы</span>
-            <span class="chip">ИИ-агенты</span>
-          </div>
-        </div>
-        <div class="msg a">
-          <p>Не «настроил и ушёл» — остаюсь, пока не начнёт работать.</p>
+    <section class="hero">
+      <div class="hero-txt">
+        <p class="eyebrow">Калининград · МСК+1</p>
+        <h1>Артур Шатравка</h1>
+        <p class="hero-role">ИТ-специалист полного цикла · сооснователь TECHNOTRONIKA</p>
+        <p class="hero-lead">Десять лет строю и веду техническую сторону бизнеса: инфраструктура, код, безопасность и процессы. Ниже — проекты, которые я сделал и продолжаю вести.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects">Смотреть проекты <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="https://t.me/otlejal" target="_blank" rel="noopener">Telegram</a>
         </div>
       </div>
-    </div>
-
-    <h2 class="chapter rv" id="y2016"><span>2016</span></h2>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>С чего начинал?</p></div>
+      <div class="hero-photo">
+        <img src="assets/photo.webp" alt="Артур Шатравка" width="800" height="800">
       </div>
-    </div>
+    </section>
 
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>С «Скрепки» — сеть канцелярских магазинов. В 16 лет пришёл чинить компьютеры, а по факту построил технический отдел: сборка и ремонт, кассы и торговое оборудование, видеонаблюдение, сайт, карточки на картах.</p>
-          <p>Десять лет отвечаю за технический контур бизнеса, который работает каждый день.</p>
-        </div>
-        <div class="msg a attach">
-          <button class="att" data-open="p4" type="button">
-            <img src="assets/skrepka-site.webp" alt="Сайт сети магазинов «Скрепка»" loading="lazy">
-            <span class="att-txt">
-              <span class="att-t">«Скрепка»: технический контур бизнеса</span>
-              <span class="att-m">2016 — сейчас · открыть кейс</span>
-            </span>
-          </button>
-        </div>
+    <section class="brandblock" id="technotronika">
+      <div class="brand-main">
+        <p class="eyebrow">Сооснователь</p>
+        <div class="brand-word">TECHNOTRONIKA</div>
+        <p class="brand-lead">Делаем будущее — и продукты, которые работают каждый день.</p>
       </div>
-    </div>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>Десять лет на одном месте — не скучно?</p></div>
+      <div class="brand-side">
+        <a class="btn small" href="https://dentacrm.technotronika.com/" target="_blank" rel="noopener">DENTA.CRM <span aria-hidden="true">→</span></a>
+        <span class="brand-note">CRM для стоматологий · 2 клиники</span>
       </div>
-    </div>
+    </section>
 
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Это не «одно место», а живой бизнес: четыре магазина, шесть касс, 24–32 камеры. Если встала касса — встала торговля.</p>
-          <p>Там я выучил главное: сначала то, что стоит денег, потом красивое.</p>
-          <div class="chips">
-            <span class="chip">4 магазина</span>
-            <span class="chip">6 касс</span>
-            <span class="chip">24–32 камеры</span>
-          </div>
-        </div>
+    <section class="projects" id="projects">
+      <div class="section-head">
+        <h2>Проекты</h2>
+        <span class="section-count">6 кейсов</span>
       </div>
-    </div>
 
-    <h2 class="chapter rv" id="y2019"><span>2019</span></h2>
+      <div class="grid">
+        <button class="card card--wide" data-open="p3" type="button" aria-haspopup="dialog">
+          <span class="card-cover"><img src="assets/denta-schedule.webp" alt="" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-kicker">TECHNOTRONIKA · продукт</span>
+            <span class="card-title">DENTA.CRM</span>
+            <span class="card-desc">CRM для стоматологий: проверка СанПиН, SMS с рабочего номера и карточка клиента при звонке.</span>
+            <span class="card-tags"><span>продажи</span><span>внедрение</span><span>2 клиники</span></span>
+          </span>
+        </button>
 
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>А параллельно?</p></div>
+        <button class="card card--wide" data-open="p8" type="button" aria-haspopup="dialog">
+          <span class="card-cover"><img src="assets/omni-dev-journal.webp" alt="" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-kicker">TECHNOTRONIKA · образование</span>
+            <span class="card-title">OMNI: кабинет преподавателя</span>
+            <span class="card-desc">Расписание, студенты, журнал пары и AI-конспект, слайды и тест — поверх Omni.</span>
+            <span class="card-tags"><span>образование</span><span>AI</span><span>интеграция</span></span>
+          </span>
+        </button>
+
+        <button class="card" data-open="p4" type="button" aria-haspopup="dialog">
+          <span class="card-cover"><img src="assets/skrepka-after-desktop.webp" alt="" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-kicker">«Скрепка» · 2016 — сейчас</span>
+            <span class="card-title">Технический контур сети</span>
+            <span class="card-desc">Четыре магазина, шесть касс, видеонаблюдение и новый сайт сети.</span>
+            <span class="card-tags"><span>инфраструктура</span><span>10 лет</span><span>сайт</span></span>
+          </span>
+        </button>
+
+        <button class="card" data-open="p1" type="button" aria-haspopup="dialog">
+          <span class="card-cover"><img src="assets/lecture-helper.webp" alt="" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-kicker">Open source · локально</span>
+            <span class="card-title">Лекционный помощник</span>
+            <span class="card-desc">Запись лекции → транскрипт → конспект, слайды и тест. Бесплатно, данные не уходят в облако.</span>
+            <span class="card-tags"><span>open source</span><span>Whisper</span><span>LLM</span></span>
+          </span>
+        </button>
+
+        <button class="card" data-open="p6" type="button" aria-haspopup="dialog">
+          <span class="card-cover"><img src="assets/shinamobil-site.webp" alt="" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-kicker">Локальный бизнес</span>
+            <span class="card-title">Сайты, которые приносят звонки</span>
+            <span class="card-desc">shinamobil39.ru и skrepka-kld.ru: структура, тексты, вёрстка, SEO и карты.</span>
+            <span class="card-tags"><span>web</span><span>SEO</span><span>конверсия</span></span>
+          </span>
+        </button>
+
+        <button class="card" data-open="p7" type="button" aria-haspopup="dialog">
+          <span class="card-cover"><img src="assets/cover-stickers.svg" alt="" loading="lazy"></span>
+          <span class="card-body">
+            <span class="card-kicker">Собственный продукт · бета</span>
+            <span class="card-title">Стикеры на заказ</span>
+            <span class="card-desc">Telegram-бот и автоматическая раскладка стикеров на печатный лист.</span>
+            <span class="card-tags"><span>Telegram</span><span>печать</span><span>автоматизация</span></span>
+          </span>
+        </button>
       </div>
-    </div>
+    </section>
 
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Образование и геймдев. 2019–2021 — школа программирования «Кодабра»: Unity и Scratch с детьми, от первых скриптов до готовой игры. Преподаю с 18 лет, это моя вторая профессия.</p>
-          <p>Три месяца 2019-го — тестировщик в Luxury Games: баги, описания, проверка исправлений.</p>
-        </div>
-        <div class="msg a">
-          <p>Оба места закрылись — филиал школы и студия. Это про рынок, а не про меня. Говорю как есть.</p>
-        </div>
+    <section class="composer contact" id="contacts">
+      <div class="section-head">
+        <h2>Связаться</h2>
+        <span class="section-count">отвечаю в течение дня</span>
       </div>
-    </div>
-
-    <h2 class="chapter rv" id="y2021"><span>2021</span></h2>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>Было что-то с реальной нагрузкой?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Было. 2021–2023, фриланс: сеть развлекательных Telegram-ботов и высоконагруженный вебапп. Код, серверы, деплой, мониторинг, поддержка — всё сам.</p>
-        </div>
-        <div class="msg a">
-          <div class="stats">
-            <div class="st"><b>2 млн</b><span>пользователей</span></div>
-            <div class="st"><b>10 000</b><span>в день на пике</span></div>
-            <div class="st"><b>300</b><span>онлайн</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>Сам всё писал?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Сам. Руками, до эры ИИ-агентов. Это мой главный аргумент, что я умею работать с продакшеном, а не только с учебными задачами.</p>
-        </div>
-        <div class="msg a attach" data-send="карточку">
-          <button class="att" data-open="p7" type="button">
-            <span class="handlebox"><b>@realstickerbot</b><span>Telegram · бета · перезапуск в этом году</span></span>
-            <span class="att-txt">
-              <span class="att-t">Стикеры на заказ: бот + раскладка на печать</span>
-              <span class="att-m">собственный продукт · открыть кейс</span>
-            </span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>Что с проектом сейчас?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Заморожен: заказчики перестали выходить на связь. Боты не работают, но код и опыт остались. Не прячу — это честная часть истории.</p>
-        </div>
-      </div>
-    </div>
-
-    <h2 class="chapter rv" id="y2023"><span>2023</span></h2>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>Сейчас чем занимаешься?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>С 2023 — преподаватель ИТ-дисциплин в Академии ТОП: информатика, базы данных, Python, защита автоматизированных систем, дипломные проекты. Около ста студентов в год.</p>
-          <p>Руковожу дипломами: от выбора темы до защиты.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>И это всё?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Нет. Внутри академии я собрал надстройку над цифровым журналом: автозаполнение актов, читаемое расписание, кэш и работа при недоступной основной системе.</p>
-        </div>
-        <div class="msg a attach">
-          <button class="att" data-open="p1" type="button">
-            <img src="assets/journal.webp" alt="Расписание в надстройке над журналом" loading="lazy">
-            <span class="att-txt">
-              <span class="att-t">Платформа преподавателя: журнал + лекционный помощник</span>
-              <span class="att-m">внутренняя система · 2023 — сейчас · открыть кейс</span>
-            </span>
-          </button>
-        </div>
-        <div class="msg a">
-          <p>Плюс лекционный помощник: запись пары превращается в конспект, презентацию и тест. Им ежедневно пользуются около 20 коллег — рутина с актами сжалась с часов до минут.</p>
-        </div>
-      </div>
-    </div>
-
-    <h2 class="chapter rv" id="now"><span>Сейчас</span></h2>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>ИИ-агенты — это хайп или работа?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Работа. Понимаю, как устроены модели и где они врут, поэтому не «отправил промпт и жду»: проектирую архитектуру, ставлю задачи, прогоняю результат через свой пайплайн автоматических проверок и довожу до продакшена.</p>
-          <p>Инструменты разработки — тоже свои.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>Ты больше разработчик или админ?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Ни то, ни другое в чистом виде. Сильная сторона — увидеть процесс целиком, найти, где он ломается, и закрыть это технически: от кабеля и сервера до интерфейса и регламента.</p>
-        </div>
-        <div class="msg a brandbox">
-          <div class="wm">DENTA<span>.CRM</span></div>
-          <div class="wm-sub">CRM для стоматологий · Балтийск · 2 клиники</div>
-          <button class="act" data-open="p3" type="button">Разобрать кейс <span aria-hidden="true">→</span></button>
-        </div>
-        <div class="msg a">
-          <p>Там моя зона — продажи и внедрение: требования, демо, запуск, обучение. Разработку вёл партнёр, я не выдаю её за свою.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>Что ещё своё?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Personal OS — цифровая копия владельца для ИИ-агентов: что есть в физическом мире, сроки годности, напоминания, обслуживание машины. Чтобы помощник знал контекст, а не переспрашивал. В разработке.</p>
-          <button class="act" data-open="p5" type="button">Про архитектуру <span aria-hidden="true">→</span></button>
-        </div>
-        <div class="msg a attach">
-          <button class="att" data-open="p6" type="button">
-            <img src="assets/shinamobil-site.webp" alt="Сайт выездного шиномонтажа shinamobil39.ru" loading="lazy">
-            <span class="att-txt">
-              <span class="att-t">Сайты для локального бизнеса</span>
-              <span class="att-m">shinamobil39.ru · skrepka-kld.ru · открыть кейс</span>
-            </span>
-          </button>
-        </div>
-        <div class="msg a">
-          <p>Принцип один: сайт должен приносить звонок, а не быть красивой визиткой.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>А вне работы?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Гараж: варю рамы для байков, печатаю на 3D-принтере, моделирую и проектирую. То же инженерное мышление, только металл не откатишь — поэтому решения проверяю до того, как варить.</p>
-          <div class="chips">
-            <span class="chip">сварка рам</span>
-            <span class="chip">3D-печать</span>
-            <span class="chip">моделирование</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="group v" data-seq>
-      <div class="stack">
-        <div class="msg v"><p>Ок. Как связаться?</p></div>
-      </div>
-    </div>
-
-    <div class="group a" data-seq>
-      <img class="ava" src="assets/photo.jpg" alt="" width="34" height="34">
-      <div class="stack">
-        <div class="msg a">
-          <p>Быстрее всего в Telegram — отвечаю в течение дня. Открыт к полной занятости и проектной работе.</p>
-          <p>Можно спросить про любой кейс: расскажу, что делал и где сломалось.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="print-only">
-      <h4>Контакты</h4>
-      <p>Telegram: @otlejal · E-mail: otlejal@yandex.ru · Телефон: +7 911 856-24-59 · GitHub: github.com/otlejal</p>
-    </div>
-
-    <!-- composer -->
-    <section class="composer" id="contacts">
       <form class="box" id="sendForm">
         <label class="sr-only" for="msgField">Ваше сообщение Артуру</label>
         <textarea id="msgField" rows="1" placeholder="Написать Артуру…" enterkeyhint="send"></textarea>
@@ -983,12 +885,13 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
         <a href="tel:+79118562459" id="phoneLink" data-tel="+7 911 856-24-59">Показать телефон</a>
         <a href="https://github.com/otlejal" target="_blank" rel="noopener">github.com/otlejal</a>
       </div>
-      <p class="c-note" id="sendNote">Отправка откроет почтовый клиент с вашим текстом и темой «С сайта-резюме». Если удобнее — напишите в Telegram, там отвечаю быстрее.</p>
+      <p class="c-note" id="sendNote">Отправка откроет почтовый клиент. Быстрее всего — Telegram: там отвечаю в течение дня.</p>
     </section>
 
   </div>
 </div>
 </main>
+
 
 <footer class="foot">
   <div class="foot-in">
@@ -1001,65 +904,67 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 <!-- ================= DIALOGS ================= -->
 
 <dialog id="p1" aria-labelledby="p1t">
-  <div class="dlg-head">
-    <div class="dlg-meta"><span class="pill soft">внутренняя система</span><span class="pill">2023 — сейчас</span></div>
-    <h3 id="p1t">Платформа преподавателя: журнал + лекционный помощник</h3>
-    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
-  </div>
-  <div class="dlg-body">
-    <h4>Задача</h4>
-    <p>Штатный цифровой журнал Академии ТОП закрывает минимум: расписание нечитаемо, акты в конце месяца преподаватели заполняют вручную, а если основная система недоступна — расписание не посмотреть вообще.</p>
-    <h4>Что сделал</h4>
-    <ul>
-      <li>Надстройка над журналом: автозаполнение актов в конце месяца по данным журнала.</li>
-      <li>Переработанное расписание: вся неделя на одном экране — филиалы, группы, аудитории, статус пары.</li>
-      <li>Кэширование и автономный режим: расписание доступно, даже когда основная система недоступна.</li>
-      <li>Лекционный помощник: запись с микрофона → локальная транскрипция (Whisper) → конспект, презентация и тест по теме через LLM.</li>
-      <li>Всё разработано с ИИ-агентами: архитектура и постановка задач — мои, проверка результата — по собственному пайплайну.</li>
-    </ul>
-    <h4>Результат</h4>
-    <p>Инструментом ежедневно пользуются около 20 коллег. Рутина с актами в конце месяца сократилась с часов до минут. Лекционный помощник снимает с преподавателя подготовку конспекта и теста после каждой пары.</p>
-    <img src="assets/lecture-helper.webp" alt="Лекционный помощник: запись и распознавание лекции" loading="lazy">
-    <div class="note"><b>Ограничение:</b> система работает внутри контура академии и наружу не выложена по требованиям безопасности. Покажу на встрече — или соберу демо без реальных данных.</div>
-  </div>
-</dialog>
-
-<dialog id="p2" aria-labelledby="p2t">
-  <div class="dlg-head">
-    <div class="dlg-meta"><span class="pill soft">2 млн пользователей</span><span class="pill">2021 — 2023</span></div>
-    <h3 id="p2t">Сеть Telegram-ботов и высоконагруженный вебапп</h3>
-    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
-  </div>
-  <div class="dlg-body">
-    <h4>Контекст</h4>
-    <p>Развлекательные Telegram-боты и вебапп на фрилансе. Всё писал сам — до того, как ИИ-агенты стали нормой. Это мой главный аргумент, что я умею работать с реальной нагрузкой и продакшеном, а не только с учебными задачами.</p>
-    <h4>Что делал</h4>
-    <ul>
-      <li>Разработка сети ботов: логика, хранение данных, интеграция с Telegram API.</li>
-      <li>Высоконагруженный вебапп: до 10 000 новых пользователей в день, пик 300 одновременных.</li>
-      <li>Администрирование: серверы, деплой, мониторинг, поддержка пользователей.</li>
-      <li>Суммарно 2 млн пользователей по сети проектов.</li>
-    </ul>
-    <h4>Итог</h4>
-    <p>Проект заморожен: владельцы перестали выходить на связь. Боты не работают, но код и опыт остались — и это честная часть истории, а не то, что нужно прятать.</p>
-    <div class="note"><b>Что показывает:</b> реальную нагрузку, самостоятельную разработку с нуля и полный цикл эксплуатации — от кода до сервера.</div>
-  </div>
-</dialog>
-
-<dialog id="p3" aria-labelledby="p3t">
-  <div class="dlg-head">
-    <div class="dlg-meta"><span class="pill soft">в продакшене</span><span class="pill">продажи · внедрение</span></div>
-    <h3 id="p3t">DENTA.CRM — CRM для стоматологий</h3>
+  <div class="dlg-head has-cover">
+    <figure class="case-cover"><img src="assets/cover-lecture.svg" alt=""></figure>
+    <div class="case-headin">
+    <div class="dlg-meta"><span class="pill soft">open source</span><span class="pill">локально</span><span class="pill">Python</span></div>
+    <h3 id="p1t">Лекционный помощник</h3>
+    <p class="case-lead">Запись лекции → транскрипт → конспект, слайды и тест. Локально, бесплатно, open source.</p>
+    </div>
     <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
     <h4>Что это</h4>
-    <p>CRM для стоматологических клиник с тремя ключевыми особенностями:</p>
+    <p>Локальное веб-приложение для преподавателя: запись или загрузка лекции → расшифровка → конспект, презентация и тест. Работает с локальным Whisper и любым OpenAI-совместимым LLM: Ollama, LM Studio, llama.cpp, vLLM или облако.</p>
+    <h4>Что внутри</h4>
     <ul>
-      <li>проверка соответствия требованиям СанПиН;</li>
-      <li>SMS клиентам прямо с рабочего телефона клиники;</li>
-      <li>при входящем звонке в CRM автоматически открывается карточка клиента.</li>
+      <li>запись с микрофона в браузере или загрузка файла: webm, mp3, wav, m4a;</li>
+      <li>faster-whisper с батчингом и VAD, CPU или CUDA;</li>
+      <li>конспект: краткий или полный, с терминами и примерами; длинные лекции делятся на части (map-reduce);</li>
+      <li>презентация: структура слайдов и заметки для выступающего;</li>
+      <li>тест: вопросы с автопроверкой;</li>
+      <li>локальный запуск: данные не уходят в облако, можно поставить бесплатно.</li>
     </ul>
+    <h4>Чем отличается от Omni</h4>
+    <p>В Omni этот пайплайн встроен в кабинет преподавателя. Standalone-версия — отдельный open-source проект: ставится локально, работает без подписки и подходит, если нужен только лекционный помощник.</p>
+    <h4>Стек</h4>
+    <p>Python · FastAPI · faster-whisper · LLM API · vanilla JS.</p>
+    <h4>Как это выглядит</h4>
+    <img src="assets/lecture-helper.webp" alt="Лекционный помощник: запись и распознавание лекции" loading="lazy">
+    <h4>Ссылка</h4>
+    <p><a href="https://github.com/otlejal/lecture_tool" target="_blank" rel="noopener">github.com/otlejal/lecture_tool</a> — код и инструкция по запуску.</p>
+    <div class="note"><b>Open source:</b> ставится локально, бесплатен и не требует облака. В Omni этот же пайплайн встроен в журнал пары.</div>
+  </div>
+</dialog>
+
+<dialog id="p3" aria-labelledby="p3t">
+  <div class="dlg-head has-cover">
+    <figure class="case-cover"><img src="assets/cover-denta.svg" alt=""></figure>
+    <div class="case-headin">
+    <div class="dlg-meta"><span class="pill soft">TECHNOTRONIKA</span><span class="pill">в продакшене</span><span class="pill">2 клиники</span></div>
+    <h3 id="p3t">DENTA.CRM — CRM для стоматологий</h3>
+    <p class="case-lead">CRM для стоматологий: расписание врачей, карточка пациента, роли и склад. Плюс СанПиН, SMS с рабочего номера и карточка клиента при звонке.</p>
+    </div>
+    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="dlg-body">
+    <h4>Что это</h4>
+    <p>DENTA.CRM — продукт TECHNOTRONIKA для стоматологий: расписание врачей, карточка пациента, роли, склад, отчёты и настройки клиники. Три вещи, ради которых его выбирают: проверка СанПиН, SMS с рабочего номера и карточка клиента при входящем звонке.</p>
+    <h4>Что внутри</h4>
+    <ul>
+      <li>расписание по врачам, запись и лист ожидания;</li>
+      <li>пациенты и карточка: документы, здоровье, записи, планы лечения, баланс, история, звонки и аналитика;</li>
+      <li>пользователи, роли и права сотрудников;</li>
+      <li>склад, отчёты и настройки клиники: реквизиты, лицензия, касса, SMS и телефон;</li>
+      <li>проверка СанПиН и карточка клиента при входящем звонке.</li>
+    </ul>
+    <h4>Как это выглядит</h4>
+    <div class="case-gallery case-gallery--stack">
+      <figure><img src="assets/denta-schedule.webp" alt="Расписание врачей в DENTA.CRM" loading="lazy"><figcaption>Расписание врачей</figcaption></figure>
+      <figure><img src="assets/denta-patient-card.webp" alt="Карточка пациента в DENTA.CRM" loading="lazy"><figcaption>Карточка пациента</figcaption></figure>
+      <figure><img src="assets/denta-users.webp" alt="Пользователи и роли в DENTA.CRM" loading="lazy"><figcaption>Пользователи и роли</figcaption></figure>
+      <figure><img src="assets/denta-settings.webp" alt="Настройки клиники в DENTA.CRM" loading="lazy"><figcaption>Настройки клиники</figcaption></figure>
+    </div>
     <h4>Моя роль</h4>
     <p>Вывод на рынок и внедрение: переговоры с клиниками, демонстрации, запуск, обучение персонала, сбор требований и постановка задач разработчику.</p>
     <div class="note"><b>Честно:</b> разработку вёл мой партнёр с помощью ИИ-агентов, я не пишу этот код и не выдаю его за свой. Моя ценность здесь — продажи и запуск: понимаю, что болит у клиники, и довожу систему до рабочего состояния.</div>
@@ -1071,9 +976,13 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 </dialog>
 
 <dialog id="p4" aria-labelledby="p4t">
-  <div class="dlg-head">
+  <div class="dlg-head has-cover">
+    <figure class="case-cover"><img src="assets/cover-skrepka.svg" alt=""></figure>
+    <div class="case-headin">
     <div class="dlg-meta"><span class="pill">2016 — сейчас</span><span class="pill">10 лет</span></div>
     <h3 id="p4t">«Скрепка»: технический контур бизнеса</h3>
+    <p class="case-lead">Десять лет технической ответственности за сеть магазинов — и новый сайт, который делает эту работу видимой.</p>
+    </div>
     <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
@@ -1084,44 +993,33 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
       <li>Сборка, ремонт и обслуживание компьютеров.</li>
       <li>Кассы и торговое ПО: запуск, сопровождение, разбор сбоев.</li>
       <li>Видеонаблюдение: подбор оборудования, монтаж, настройка.</li>
-      <li>Сайт skrepka-kld.ru: администрирование, наполнение каталога.</li>
+      <li>Сайт сети: администрирование, каталог и новая версия на замену Bitrix.</li>
       <li>Присутствие на картах: карточки, фотографии, информация о компании, отзывы.</li>
       <li>Сейчас: аналитика по закупкам и проектирование системы закупок и отчётности.</li>
     </ul>
+    <h4>Сайт: до и после</h4>
+    <div class="case-gallery">
+      <figure><img src="assets/skrepka-before-desktop.webp" alt="Старый сайт «Скрепки» на десктопе" loading="lazy"><figcaption><b>До</b> десктоп</figcaption></figure>
+      <figure><img src="assets/skrepka-after-desktop.webp" alt="Новый сайт «Скрепки» на десктопе" loading="lazy"><figcaption><b>После</b> десктоп</figcaption></figure>
+      <figure class="m"><img src="assets/skrepka-before-mobile.webp" alt="Старый сайт «Скрепки» на телефоне" loading="lazy"><figcaption><b>До</b> мобильный</figcaption></figure>
+      <figure class="m"><img src="assets/skrepka-after-mobile.webp" alt="Новый сайт «Скрепки» на телефоне" loading="lazy"><figcaption><b>После</b> мобильный</figcaption></figure>
+    </div>
+    <p>Старая версия на Bitrix уступила место новому сайту: другой дизайн, каталог, мобильная адаптация и скорость. Новая версия проходит обкатку, публичная — skrepka-kld.ru.</p>
     <h4>Почему это важно</h4>
     <p>Это не подработка, а десять лет ответственности за работающий бизнес: если не работает касса — останавливается торговля. Здесь я научился приоритетам: сначала то, что стоит денег, потом красивое.</p>
-    <img src="assets/skrepka-site.webp" alt="Сайт сети магазинов «Скрепка»" loading="lazy">
     <h4>Ссылка</h4>
-    <p><a href="https://skrepka-kld.ru/" target="_blank" rel="noopener">skrepka-kld.ru</a></p>
-  </div>
-</dialog>
-
-<dialog id="p5" aria-labelledby="p5t">
-  <div class="dlg-head">
-    <div class="dlg-meta"><span class="pill">в разработке</span><span class="pill">автор</span></div>
-    <h3 id="p5t">Personal OS — контекст для ИИ-агентов</h3>
-    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
-  </div>
-  <div class="dlg-body">
-    <h4>Идея</h4>
-    <p>ИИ-агенты бесполезны, пока не знают контекста. Personal OS — цифровая копия владельца: что у него есть в физическом мире, что он предпочитает, о чём нужно напомнить. Помощник, который знает, а не переспрашивает.</p>
-    <h4>Что внутри</h4>
-    <ul>
-      <li>Инвентарь вещей и продуктов со сроками годности.</li>
-      <li>Напоминания: что купить, что сделать, что заканчивается.</li>
-      <li>Питание и здоровье: что ел, что стоит съесть.</li>
-      <li>Обслуживание автомобиля: ТО, расходники, сроки.</li>
-      <li>Предпочтения и привычки — как контекст для агентов.</li>
-    </ul>
-    <h4>Статус</h4>
-    <p>В разработке, публичного релиза нет. Показываю архитектуру и текущий прототип — на встрече.</p>
+    <p><a href="https://skrepka-kld.ru/" target="_blank" rel="noopener">skrepka-kld.ru</a> — текущая публичная версия. Новая версия готовится к запуску.</p>
   </div>
 </dialog>
 
 <dialog id="p6" aria-labelledby="p6t">
-  <div class="dlg-head">
+  <div class="dlg-head has-cover">
+    <figure class="case-cover"><img src="assets/cover-sites.svg" alt=""></figure>
+    <div class="case-headin">
     <div class="dlg-meta"><span class="pill">сайты</span><span class="pill">2016 — сейчас</span></div>
     <h3 id="p6t">Сайты для локального бизнеса</h3>
+    <p class="case-lead">Сайты локального бизнеса, у которых одна задача — приносить звонок, а не быть красивой визиткой.</p>
+    </div>
     <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
@@ -1130,6 +1028,7 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
     <img src="assets/shinamobil-site.webp" alt="Сайт shinamobil39.ru" loading="lazy">
     <h4>skrepka-kld.ru</h4>
     <p>Сайт сети магазинов «Скрепка»: администрирование, наполнение каталога, карточки на картах, фотографии и информация о компании.</p>
+    <img src="assets/skrepka-after-desktop.webp" alt="Новый сайт сети магазинов «Скрепка»" loading="lazy">
     <h4>Остальное</h4>
     <p>Ещё несколько одностраничников для местного бизнеса — их уже и не упомню все. Принцип один: сайт должен приносить звонок, а не быть красивой визиткой.</p>
     <h4>Ссылки</h4>
@@ -1138,9 +1037,13 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 </dialog>
 
 <dialog id="p7" aria-labelledby="p7t">
-  <div class="dlg-head">
+  <div class="dlg-head has-cover">
+    <figure class="case-cover"><img src="assets/cover-stickers.svg" alt=""></figure>
+    <div class="case-headin">
     <div class="dlg-meta"><span class="pill soft">собственный продукт</span><span class="pill">бета</span></div>
     <h3 id="p7t">Стикеры на заказ: бот + раскладка на печать</h3>
+    <p class="case-lead">Продукт целиком: Telegram-бот, автоматическая раскладка и физическая печать стикеров.</p>
+    </div>
     <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
@@ -1159,6 +1062,80 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
   </div>
 </dialog>
 
+<dialog id="p8" aria-labelledby="p8t">
+  <div class="dlg-head has-cover">
+    <figure class="case-cover"><img src="assets/cover-omni.svg" alt=""></figure>
+    <div class="case-headin">
+    <div class="dlg-meta"><span class="pill soft">TECHNOTRONIKA</span><span class="pill">образование</span><span class="pill">2026</span></div>
+    <h3 id="p8t">OMNI: кабинет преподавателя</h3>
+    <p class="case-lead">Надстройка над Omni: расписание, студенты, журнал пары и AI-инструменты в одном окне.</p>
+    </div>
+    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="dlg-body">
+    <h4>Что это</h4>
+    <p>Omni — LMS колледжа. Dev-кабинет преподавателя собирает данные из Omni и добавляет ежедневные сценарии: расписание, студентов, журнал пары, домашние задания, материалы и контроль. Оригинальная LMS остаётся источником данных, кабинет — рабочим окном преподавателя.</p>
+
+    <h4>Что внутри</h4>
+    <ul>
+      <li><b>Расписание.</b> Неделя, филиалы и пары; клик по паре открывает журнал.</li>
+      <li><b>Журнал пары.</b> Посещаемость, оценки за пару и КР, топкоины, комментарии, «Отметить всех».</li>
+      <li><b>AI-пайплайн.</b> Запись или загрузка лекции → транскрипт → конспект → презентация → тест.</li>
+      <li><b>Студенты.</b> Карточки с метриками, контактами, группами и экспортом в Excel.</li>
+      <li><b>Домашние задания.</b> Выдача из пары: тема, срок, задание и материалы.</li>
+      <li><b>Контроль.</b> Акты для колледжа и вуза, скачивание в .docx, часы и ставки.</li>
+      <li><b>Материалы.</b> Методпакеты и справочники из Omni с кэшированием.</li>
+    </ul>
+    <p>Отдельная open-source версия этого пайплайна — <a href="https://github.com/otlejal/lecture_tool" target="_blank" rel="noopener">lecture_tool</a>: ставится локально и работает бесплатно.</p>
+
+    <h4>Журнал и AI</h4>
+    <div class="case-gallery case-gallery--stack">
+      <figure><img src="assets/omni-dev-journal.webp" alt="Журнал пары: отметки посещаемости" loading="lazy"><figcaption>Отметки посещаемости</figcaption></figure>
+      <figure><img src="assets/omni-dev-record.webp" alt="Запись лекции и транскрипт" loading="lazy"><figcaption>Запись и транскрипт</figcaption></figure>
+      <figure><img src="assets/omni-dev-notes.webp" alt="AI-конспект лекции" loading="lazy"><figcaption>Конспект</figcaption></figure>
+      <figure><img src="assets/omni-dev-slides.webp" alt="Презентация по лекции" loading="lazy"><figcaption>Презентация</figcaption></figure>
+      <figure><img src="assets/omni-dev-test.webp" alt="Тест по лекции" loading="lazy"><figcaption>Тест</figcaption></figure>
+      <figure><img src="assets/omni-dev-control.webp" alt="Контроль проведённых пар и акт" loading="lazy"><figcaption>Контроль и акт</figcaption></figure>
+    </div>
+
+    <h4>Домашнее задание из пары</h4>
+    <p>В журнале пары задаётся тема урока, срок и само задание. Материалы прикрепляются к паре, а студенты видят ДЗ в Omni.</p>
+    <img src="assets/omni-dev-homework.webp" alt="Форма выдачи домашнего задания" loading="lazy">
+
+    <h4>Чем отличается от оригинального Omni</h4>
+    <div class="case-table-wrap">
+      <table class="case-table">
+        <thead><tr><th></th><th>OMNI dev</th><th>Оригинальный OMNI</th></tr></thead>
+        <tbody>
+          <tr><td>Роль</td><td>кабинет преподавателя</td><td>полная LMS колледжа</td></tr>
+          <tr><td>Интерфейс</td><td>тёмный, 5 разделов</td><td>светлый Material, много разделов</td></tr>
+          <tr><td>Журнал</td><td>посещаемость, оценки и AI-инструменты</td><td>таблица оценок по датам</td></tr>
+          <tr><td>AI</td><td>запись, транскрипт, конспект, слайды, тест</td><td>нет</td></tr>
+          <tr><td>Домашние задания</td><td>выдача прямо из пары</td><td>отдельный раздел</td></tr>
+          <tr><td>Контроль</td><td>акты и .docx</td><td>отчёты и портфолио</td></tr>
+          <tr><td>Данные</td><td>тянет из Omni и кэширует</td><td>первоисточник</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Оригинальный Omni</h4>
+    <p>Старая LMS: светлый Material-интерфейс и отдельные разделы для расписания, оценок и посещаемости.</p>
+    <div class="case-gallery">
+      <figure><img src="assets/omni-original-schedule.webp" alt="Расписание в оригинальном Omni" loading="lazy"><figcaption>Расписание</figcaption></figure>
+      <figure><img src="assets/omni-original-students.webp" alt="Студенты в оригинальном Omni" loading="lazy"><figcaption>Студенты</figcaption></figure>
+    </div>
+
+    <h4>Моя роль</h4>
+    <p>Продукт и сценарии: разобрал ежедневную рутину преподавателя, собрал кабинет поверх Omni и довёл AI-пайплайн до рабочего состояния. Данные и действия синхронизированы с Omni.</p>
+
+    <h4>Результат</h4>
+    <p>Преподаватель видит пары, студентов, журнал и AI-материалы в одном окне. Данные и действия синхронизированы с Omni, акты выгружаются в .docx, а оригинальная LMS остаётся источником данных.</p>
+
+    <h4>Ссылки</h4>
+    <p><a href="https://omni.dev.technotronika.com" target="_blank" rel="noopener">omni.dev.technotronika.com</a> — dev-кабинет (доступ по логину).<br><a href="https://omni.top-academy.ru" target="_blank" rel="noopener">omni.top-academy.ru</a> — оригинальная LMS.</p>
+  </div>
+</dialog>
+
 <!-- ================= SCRIPTS ================= -->
 <script>
 (function () {
@@ -1166,9 +1143,8 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 
   var rootEl = document.documentElement;
 
-  /* ---------- тема: только светлая / тёмная ---------- */
+  /* ---------- тема ---------- */
   var themeBtn = document.getElementById("themeBtn");
-  var schemeMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
   function currentTheme() {
     return rootEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -1199,22 +1175,27 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
 
-  /* ---------- живая лента ----------
-     Место под все реплики занято с самого начала (они скрыты, но остаются в потоке).
-     Высота страницы постоянная, поэтому скролл никогда не упирается в конец,
-     а реплики «оживают» заранее — за ~0.45 экрана до того, как ты до них дойдёшь. */
+  /* ---------- появление блоков ---------- */
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var steps = [].slice.call(document.querySelectorAll("[data-seq], .chapter"));
+  var items = [].slice.call(document.querySelectorAll(".rv"));
+
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  /* ---------- прогресс чтения ---------- */
   var bar = document.getElementById("bar");
   var barWrap = bar ? bar.parentNode : null;
-
-  var DOTS = '<span class="ind-dots"><i></i><i></i><i></i></span>';
-  var FILE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></svg>';
-
-  var AHEAD = 0.32;     /* на сколько экранов ниже сгиба начинаем оживлять */
-  var nextIdx = 0;      /* первый нераскрытый шаг */
-  var running = null;   /* шаг, который сейчас печатается */
-  var userScrolled = false;
 
   function paintProgress() {
     if (!bar) return;
@@ -1224,311 +1205,13 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
     if (barWrap) barWrap.setAttribute("aria-valuenow", String(Math.round(p * 100)));
   }
 
-  function stepTop(el) {
-    return el.getBoundingClientRect().top + window.scrollY;
-  }
-
-  function makeIndicator(stack) {
-    var el = document.createElement("div");
-    el.className = "ind";
-    el.setAttribute("aria-hidden", "true");
-    stack.appendChild(el);
-    return el;
-  }
-
-  function dropIndicator(ind, delay) {
-    setTimeout(function () {
-      if (ind && ind.parentNode) ind.parentNode.removeChild(ind);
-    }, delay);
-  }
-
-  function dropIndicators() {
-    var inds = document.querySelectorAll(".ind");
-    for (var i = 0; i < inds.length; i++) {
-      if (inds[i].parentNode) inds[i].parentNode.removeChild(inds[i]);
-    }
-  }
-
-  function revealGroup(g) {
-    g.classList.add("started");
-    g.classList.add("live");
-    var msgs = g.querySelectorAll(".msg");
-    for (var i = 0; i < msgs.length; i++) msgs[i].classList.add("on");
-  }
-
-  /* instant — показать сразу, без «печатает…» */
-  function playGroup(g, instant, done) {
-    g.dataset.state = "done";
-    g.classList.add("started");
-
-    var stack = g.querySelector(".stack");
-    var msgs = stack ? [].slice.call(stack.querySelectorAll(".msg")) : [];
-    var fromArtur = g.classList.contains("a");
-    var isIntro = g.id === "boot";
-
-    if (instant || reduce || !stack || !msgs.length || !fromArtur) {
-      revealGroup(g);
-      if (done) done();
-      return;
-    }
-
-    var ind = makeIndicator(stack);
-    var i = 0;
-
-    (function tick() {
-      if (i >= msgs.length) {
-        ind.classList.remove("show");
-        dropIndicator(ind, 220);
-        if (done) done();
-        return;
-      }
-
-      var m = msgs[i];
-      var label = m.getAttribute("data-send");
-      var isFile = !!label || m.classList.contains("attach");
-      var wait = isIntro ? 320 : (isFile ? 540 : 400);
-
-      ind.innerHTML = isFile
-        ? '<span class="ind-file">' + FILE_ICON + "<span>" + (label || "отправляю файл") + "</span></span>"
-        : DOTS;
-      ind.style.top = m.offsetTop + "px";
-      ind.classList.add("show");
-
-      setTimeout(function () {
-        ind.classList.remove("show");
-        m.classList.add("on");
-        g.classList.add("live");
-        i++;
-        setTimeout(tick, isFile ? 130 : 150);
-      }, wait);
-    })();
-  }
-
-  /* выдаём шаги по одному, но только на опережение; ничего не ждёт скролла */
-  function pump() {
-    /* если очередь отстала от прокрутки и её голова уже на экране — показываем сразу */
-    if (userScrolled) {
-      var head = steps[nextIdx];
-      if (head && !head.classList.contains("chapter") &&
-          stepTop(head) < window.scrollY + window.innerHeight - 40) {
-        flushVisible();
-      }
-    }
-    if (running) return;
-
-    while (nextIdx < steps.length) {
-      var s = steps[nextIdx];
-      if (s.classList.contains("chapter")) {
-        if (!s.classList.contains("in")) break;
-        nextIdx++;
-        continue;
-      }
-      if (s.dataset.state !== "done") break;
-      nextIdx++;
-    }
-    if (nextIdx >= steps.length) return;
-
-    var el = steps[nextIdx];
-    var limit = window.scrollY + window.innerHeight * (1 + AHEAD);
-    if (stepTop(el) > limit) return;
-
-    if (el.classList.contains("chapter")) {
-      el.classList.add("in");
-      nextIdx++;
-      pump();
-      return;
-    }
-
-    /* если шаг уже на экране (быстрый флик) — не заставляем смотреть на «печатает…» */
-    var instant = userScrolled && stepTop(el) < window.scrollY + window.innerHeight - 120;
-
-    running = el;
-    playGroup(el, instant, function () {
-      if (running !== el) return;
-      running = null;
-      nextIdx++;
-      pump();
-    });
-  }
-
-  /* резкий флик/перетаскивание ползунка: показываем всё, что уже на экране, сразу */
-  function flushVisible() {
-    var bottom = window.scrollY + window.innerHeight - 40;
-    var list = [];
-    for (var i = 0; i < steps.length; i++) {
-      var s = steps[i];
-      if (stepTop(s) >= bottom) break;
-      if (s.classList.contains("chapter")) {
-        if (!s.classList.contains("in")) list.push(s);
-      } else if (s.dataset.state !== "done") {
-        list.push(s);
-      }
-    }
-    if (!list.length) return;
-    running = null;
-    dropIndicators();
-    for (var j = 0; j < list.length; j++) {
-      var el = list[j];
-      if (el.classList.contains("chapter")) el.classList.add("in");
-      else { el.dataset.state = "done"; revealGroup(el); }
-    }
-  }
-
-  var lastY = 0;
-  var frameQueued = false;
-  function onFrame() {
-    frameQueued = false;
-    paintProgress();
-    var y = window.scrollY;
-    var jump = Math.abs(y - lastY);
-    lastY = y;
-    if (userScrolled && jump > window.innerHeight * 0.5) flushVisible();
-    pump();
-    updateChips();
-  }
-  function requestFrame() {
-    if (frameQueued) return;
-    frameQueued = true;
-    requestAnimationFrame(onFrame);
-  }
-
-  window.addEventListener("scroll", function () {
-    userScrolled = true;
-    requestFrame();
-  }, { passive: true });
-
-  var resizeTimer = 0;
-  window.addEventListener("resize", function () {
-    requestFrame();
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(requestFrame, 180);
-  });
-
-  /* раскрыть всё до шага (для переходов по годам) */
-  function revealBefore(el) {
-    var idx = steps.indexOf(el);
-    if (idx < 0) return;
-    for (var i = 0; i < idx; i++) {
-      var s = steps[i];
-      if (s.classList.contains("chapter")) {
-        s.classList.add("in");
-      } else if (s.dataset.state !== "done") {
-        s.dataset.state = "done";
-        revealGroup(s);
-      }
-    }
-    running = null;
-    dropIndicators();
-  }
-
-  function scrollToStep(el) {
-    var top = el.getBoundingClientRect().top + window.scrollY;
-    /* пока не добавлен .in, у .rv висит translateY(10px) — меряем без него */
-    if (el.classList.contains("rv") && !el.classList.contains("in")) {
-      var tf = el.style.transform, tr = el.style.transition;
-      el.style.transition = "none";
-      el.style.transform = "none";
-      top = el.getBoundingClientRect().top + window.scrollY;
-      el.classList.add("in");
-      el.style.transform = tf;
-      el.style.transition = tr;
-    }
-    window.scrollTo({ top: top - 88, behavior: reduce ? "auto" : "smooth" });
-  }
-
-  var chapterLinks = [].slice.call(document.querySelectorAll(".chapters a"));
-  chapterLinks.forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      var el = document.getElementById(a.getAttribute("href").slice(1));
-      if (!el) return;
-      e.preventDefault();
-      revealBefore(el);
-      scrollToStep(el);
-      requestFrame();
-    });
-  });
-
-  if (location.hash) {
-    var hashEl = document.getElementById(location.hash.slice(1));
-    if (hashEl && hashEl.classList.contains("chapter")) {
-      setTimeout(function () {
-        revealBefore(hashEl);
-        scrollToStep(hashEl);
-        requestFrame();
-      }, 80);
-    }
-  }
-
-  var skip = document.querySelector(".skip");
-  if (skip) {
-    skip.addEventListener("click", function (e) {
-      e.preventDefault();
-      for (var i = 0; i < steps.length; i++) {
-        var s = steps[i];
-        if (s.classList.contains("chapter")) s.classList.add("in");
-        else if (s.dataset.state !== "done") { s.dataset.state = "done"; revealGroup(s); }
-      }
-      running = null;
-      nextIdx = steps.length;
-      dropIndicators();
-      var c = document.getElementById("contacts");
-      if (c) scrollToStep(c);
-      requestFrame();
-    });
-  }
-
-  /* перезагрузка на середине: браузер восстанавливает позицию — не оставляем пустоту */
-  function catchUp() {
-    if (window.scrollY > 4) {
-      userScrolled = true;
-      flushVisible();
-      pump();
-    }
-  }
-
-  setTimeout(function () { paintProgress(); catchUp(); pump(); updateChips(); }, 520);
-  window.addEventListener("load", function () { paintProgress(); catchUp(); updateChips(); });
-
-  /* ---------- активный год ---------- */
-  var chipLinks = [].slice.call(document.querySelectorAll(".chapters a"));
-  var chapters = [].slice.call(document.querySelectorAll(".chapter"));
-
-  function updateChips() {
-    if (!chapters.length) return;
-    var line = window.scrollY + window.innerHeight * 0.34;
-    var active = null;
-    for (var i = 0; i < chapters.length; i++) {
-      if (stepTop(chapters[i]) <= line) active = chapters[i];
-      else break;
-    }
-    for (var j = 0; j < chipLinks.length; j++) {
-      var a = chipLinks[j];
-      var on = !!active && a.getAttribute("href") === "#" + active.id;
-      if (a.classList.contains("on") !== on) a.classList.toggle("on", on);
-    }
-  }
-
-  /* ---------- спекуляр по стеклу ---------- */
-  var thread = document.querySelector(".thread");
-  if (thread && window.matchMedia && window.matchMedia("(hover:hover)").matches) {
-    var raf = 0, last = null;
-    thread.addEventListener("pointermove", function (e) {
-      var msg = e.target.closest ? e.target.closest(".msg") : null;
-      if (!msg) return;
-      last = { msg: msg, x: e.clientX, y: e.clientY };
-      if (raf) return;
-      raf = requestAnimationFrame(function () {
-        raf = 0;
-        if (!last) return;
-        var r = last.msg.getBoundingClientRect();
-        last.msg.style.setProperty("--mx", (last.x - r.left) + "px");
-        last.msg.style.setProperty("--my", (last.y - r.top) + "px");
-      });
-    }, { passive: true });
-  }
+  window.addEventListener("scroll", paintProgress, { passive: true });
+  window.addEventListener("resize", paintProgress);
+  paintProgress();
 
   /* ---------- диалоги кейсов ---------- */
   var lastFocus = null;
+
   document.querySelectorAll("[data-open]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var d = document.getElementById(btn.getAttribute("data-open"));
@@ -1592,12 +1275,13 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
       var text = field.value.trim();
       if (!text) { field.focus(); return; }
       var href = "mailto:otlejal@yandex.ru"
-        + "?subject=" + encodeURIComponent("Сообщение с сайта-резюме")
+        + "?subject=" + encodeURIComponent("Сообщение с сайта-портфолио")
         + "&body=" + encodeURIComponent(text);
       window.location.href = href;
     });
   }
 })();
+
 </script>
 
 <noscript>

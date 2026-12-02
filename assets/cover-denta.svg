@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">DENTA.CRM — CRM для стоматологий</title>
+  <desc id="d">CRM для стоматологических клиник: СанПиН, SMS и карточка клиента при звонке.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#081019"/>
+      <stop offset=".55" stop-color="#0A1420"/>
+      <stop offset="1" stop-color="#0E2233"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".82" cy=".18" r=".72">
+      <stop offset="0" stop-color="#6FE3C0" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#6FE3C0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <circle cx="1050" cy="160" r="270" fill="none" stroke="#6FE3C0" stroke-opacity=".14"/>
+  <circle cx="1050" cy="160" r="190" fill="none" stroke="#6FE3C0" stroke-opacity=".10"/>
+  <g stroke="#6FE3C0" stroke-opacity=".08">
+    <path d="M0 560H1200"/>
+    <path d="M0 610H1200"/>
+  </g>
+  <text x="80" y="118" fill="#6FE3C0" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" letter-spacing="4">TECHNOTRONIKA · PRODUCT</text>
+  <text x="80" y="330" fill="#F4F3EE" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="112" font-weight="700" letter-spacing="-4">DENTA<tspan fill="#6FE3C0">.CRM</tspan></text>
+  <text x="80" y="398" fill="#C3C9D3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="28">CRM для стоматологий</text>
+  <line x1="80" y1="470" x2="520" y2="470" stroke="#6FE3C0" stroke-width="2" stroke-linecap="round"/>
+  <text x="80" y="508" fill="#8A92A0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="20">СанПиН · SMS · карточка при звонке</text>
+</svg>
