@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#DDE5F3" id="themeColor">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Артур Шатравка — проекты и кейсы">
-<meta property="og:description" content="Шесть проектов: от технического контура сети до CRM для стоматологий и кабинета преподавателя поверх Omni.">
+<meta property="og:description" content="Пять проектов: от технического контура сети до CRM для стоматологий и кабинета преподавателя поверх Omni.">
 <meta property="og:url" content="https://otlejal.github.io/portfolio/">
 <meta property="og:image" content="https://otlejal.github.io/portfolio/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -614,6 +614,7 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 .section-count{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.is-hidden{display:none!important}
 .card{
   display:flex;flex-direction:column;text-align:left;padding:0;margin:0;
   font:inherit;color:inherit;cursor:pointer;overflow:hidden;
@@ -640,8 +641,12 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 #projects,#technotronika,#contacts{scroll-margin-top:84px}
 
 /* telegra.ph-style case article */
-dialog[open]{display:flex;flex-direction:column}
+dialog[open]{display:block}
 dialog{overflow:hidden}
+.case-scroll{max-height:calc(100vh - 48px);overflow:auto;overscroll-behavior:contain;position:relative}
+.case-topbar{position:sticky;top:0;height:0;z-index:6;pointer-events:none}
+.case-topbar .dlg-close{position:absolute;right:14px;top:14px;z-index:7;pointer-events:auto;background-color:rgba(8,10,16,.55);color:#fff;border-color:rgba(255,255,255,.28)}
+.case-topbar .dlg-close:hover{background-color:#fff;color:#0A0C12}
 .dlg-head{flex:none}
 .dlg-head.has-cover{padding:0}
 .case-cover{margin:0;aspect-ratio:16/7;overflow:hidden;background:var(--img-bg);border-bottom:1px solid var(--line)}
@@ -651,7 +656,7 @@ dialog{overflow:hidden}
 .case-lead{margin:10px 0 0;color:var(--ink-2);font-size:.96rem;line-height:1.62}
 .dlg-head.has-cover .dlg-close{z-index:2;background-color:rgba(8,10,16,.55);color:#fff;border-color:rgba(255,255,255,.28)}
 .dlg-head.has-cover .dlg-close:hover{background-color:#fff;color:#0A0C12}
-.dlg-body{flex:1;min-height:0;max-height:none;overflow:auto}
+.dlg-body{max-height:none;overflow:visible;flex:none}
 .dlg-body h4{margin-top:24px}
 .dlg-body p{font-size:.96rem;line-height:1.66}
 .dlg-body li{font-size:.96rem;line-height:1.62}
@@ -669,6 +674,12 @@ dialog{overflow:hidden}
 .case-table th{font-family:var(--font-mono);font-size:.52rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:400}
 .case-table td{color:var(--ink-2)}
 .case-table td:first-child{color:var(--muted);white-space:nowrap}
+.dlg-body img,.case-cover img{cursor:zoom-in}
+#lightbox{max-width:none;max-height:none;width:auto;height:auto;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+#lightbox::backdrop{background:rgba(4,6,12,.92);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#lightbox img{display:block;max-width:94vw;max-height:92vh;width:auto;height:auto;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lightbox .dlg-close{position:fixed;right:18px;top:18px;z-index:2;background-color:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+#lightbox .dlg-close:hover{background-color:#fff;color:#0A0C12}
 
 @media (max-width:680px){
   .hero{grid-template-columns:1fr;gap:18px;padding-bottom:clamp(22px,5vw,32px)}
@@ -684,6 +695,8 @@ dialog{overflow:hidden}
   .case-table{min-width:0;font-size:.74rem}
   .case-table th,.case-table td{padding:6px 7px}
   .case-table td:first-child{white-space:normal}
+  .case-scroll{height:100dvh;max-height:100dvh}
+  .case-topbar .dlg-close{top:calc(10px + env(safe-area-inset-top));right:12px}
 }
 @media (prefers-reduced-motion:reduce){
   .card,.card-cover img,.btn{transition:none}
@@ -801,7 +814,7 @@ dialog{overflow:hidden}
     <section class="projects" id="projects">
       <div class="section-head">
         <h2>Проекты</h2>
-        <span class="section-count">6 кейсов</span>
+        <span class="section-count">5 кейсов</span>
       </div>
 
       <div class="grid">
@@ -845,17 +858,17 @@ dialog{overflow:hidden}
           </span>
         </button>
 
-        <button class="card" data-open="p6" type="button" aria-haspopup="dialog">
+        <button class="card card--wide" data-open="p6" type="button" aria-haspopup="dialog">
           <span class="card-cover"><img src="assets/shinamobil-site.webp" alt="" loading="lazy"></span>
           <span class="card-body">
             <span class="card-kicker">Локальный бизнес</span>
             <span class="card-title">Сайты, которые приносят звонки</span>
-            <span class="card-desc">shinamobil39.ru и skrepka-kld.ru: структура, тексты, вёрстка, SEO и карты.</span>
+            <span class="card-desc">shinamobil39.ru и другие сайты локального бизнеса: структура, тексты, вёрстка, SEO и карты.</span>
             <span class="card-tags"><span>web</span><span>SEO</span><span>конверсия</span></span>
           </span>
         </button>
 
-        <button class="card" data-open="p7" type="button" aria-haspopup="dialog">
+        <button class="card is-hidden" data-open="p7" type="button" aria-haspopup="dialog">
           <span class="card-cover"><img src="assets/cover-stickers.svg" alt="" loading="lazy"></span>
           <span class="card-body">
             <span class="card-kicker">Собственный продукт · бета</span>
@@ -897,21 +910,23 @@ dialog{overflow:hidden}
   <div class="foot-in">
     <span>© <span id="year">2026</span> Шатравка Артур · Калининград</span>
     <span class="sig">Сайт собран ИИ-агентами под управлением автора</span>
-    <span>Ctrl + P — сохранить в PDF</span>
   </div>
 </footer>
 
 <!-- ================= DIALOGS ================= -->
 
-<dialog id="p1" aria-labelledby="p1t">
-  <div class="dlg-head has-cover">
+<dialog id="p1" class="case" aria-labelledby="p1t">
+  <div class="case-scroll">
+    <div class="case-topbar">
+      <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="dlg-head has-cover">
     <figure class="case-cover"><img src="assets/cover-lecture.svg" alt=""></figure>
     <div class="case-headin">
     <div class="dlg-meta"><span class="pill soft">open source</span><span class="pill">локально</span><span class="pill">Python</span></div>
     <h3 id="p1t">Лекционный помощник</h3>
     <p class="case-lead">Запись лекции → транскрипт → конспект, слайды и тест. Локально, бесплатно, open source.</p>
     </div>
-    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
     <h4>Что это</h4>
@@ -935,17 +950,21 @@ dialog{overflow:hidden}
     <p><a href="https://github.com/otlejal/lecture_tool" target="_blank" rel="noopener">github.com/otlejal/lecture_tool</a> — код и инструкция по запуску.</p>
     <div class="note"><b>Open source:</b> ставится локально, бесплатен и не требует облака. В Omni этот же пайплайн встроен в журнал пары.</div>
   </div>
+  </div>
 </dialog>
 
-<dialog id="p3" aria-labelledby="p3t">
-  <div class="dlg-head has-cover">
+<dialog id="p3" class="case" aria-labelledby="p3t">
+  <div class="case-scroll">
+    <div class="case-topbar">
+      <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="dlg-head has-cover">
     <figure class="case-cover"><img src="assets/cover-denta.svg" alt=""></figure>
     <div class="case-headin">
     <div class="dlg-meta"><span class="pill soft">TECHNOTRONIKA</span><span class="pill">в продакшене</span><span class="pill">2 клиники</span></div>
     <h3 id="p3t">DENTA.CRM — CRM для стоматологий</h3>
     <p class="case-lead">CRM для стоматологий: расписание врачей, карточка пациента, роли и склад. Плюс СанПиН, SMS с рабочего номера и карточка клиента при звонке.</p>
     </div>
-    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
     <h4>Что это</h4>
@@ -961,29 +980,34 @@ dialog{overflow:hidden}
     <h4>Как это выглядит</h4>
     <div class="case-gallery case-gallery--stack">
       <figure><img src="assets/denta-schedule.webp" alt="Расписание врачей в DENTA.CRM" loading="lazy"><figcaption>Расписание врачей</figcaption></figure>
+      <figure><img src="assets/denta-reports.webp" alt="Дашборд отчётов в DENTA.CRM" loading="lazy"><figcaption>Отчёты и дашборд</figcaption></figure>
       <figure><img src="assets/denta-patient-card.webp" alt="Карточка пациента в DENTA.CRM" loading="lazy"><figcaption>Карточка пациента</figcaption></figure>
       <figure><img src="assets/denta-users.webp" alt="Пользователи и роли в DENTA.CRM" loading="lazy"><figcaption>Пользователи и роли</figcaption></figure>
       <figure><img src="assets/denta-settings.webp" alt="Настройки клиники в DENTA.CRM" loading="lazy"><figcaption>Настройки клиники</figcaption></figure>
     </div>
+    <p>В отчётах — выручка, средний чек, пациенты и записи, структура выручки, топ услуг и врачи. Период и врача можно переключать, данные выгружаются в Excel.</p>
     <h4>Моя роль</h4>
     <p>Вывод на рынок и внедрение: переговоры с клиниками, демонстрации, запуск, обучение персонала, сбор требований и постановка задач разработчику.</p>
-    <div class="note"><b>Честно:</b> разработку вёл мой партнёр с помощью ИИ-агентов, я не пишу этот код и не выдаю его за свой. Моя ценность здесь — продажи и запуск: понимаю, что болит у клиники, и довожу систему до рабочего состояния.</div>
     <h4>Результат</h4>
     <p>Работает в клиниках «Пиллау Дента» и «Пиллау Дентик» (Балтийск). Не пилот и не демо — ежедневная работа.</p>
     <h4>Ссылка</h4>
     <p><a href="https://dentacrm.technotronika.com/" target="_blank" rel="noopener">dentacrm.technotronika.com</a> — вход в систему.</p>
   </div>
+  </div>
 </dialog>
 
-<dialog id="p4" aria-labelledby="p4t">
-  <div class="dlg-head has-cover">
+<dialog id="p4" class="case" aria-labelledby="p4t">
+  <div class="case-scroll">
+    <div class="case-topbar">
+      <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="dlg-head has-cover">
     <figure class="case-cover"><img src="assets/cover-skrepka.svg" alt=""></figure>
     <div class="case-headin">
     <div class="dlg-meta"><span class="pill">2016 — сейчас</span><span class="pill">10 лет</span></div>
     <h3 id="p4t">«Скрепка»: технический контур бизнеса</h3>
     <p class="case-lead">Десять лет технической ответственности за сеть магазинов — и новый сайт, который делает эту работу видимой.</p>
     </div>
-    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
     <h4>Что это</h4>
@@ -1010,41 +1034,46 @@ dialog{overflow:hidden}
     <h4>Ссылка</h4>
     <p><a href="https://skrepka-kld.ru/" target="_blank" rel="noopener">skrepka-kld.ru</a> — текущая публичная версия. Новая версия готовится к запуску.</p>
   </div>
+  </div>
 </dialog>
 
-<dialog id="p6" aria-labelledby="p6t">
-  <div class="dlg-head has-cover">
+<dialog id="p6" class="case" aria-labelledby="p6t">
+  <div class="case-scroll">
+    <div class="case-topbar">
+      <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="dlg-head has-cover">
     <figure class="case-cover"><img src="assets/cover-sites.svg" alt=""></figure>
     <div class="case-headin">
     <div class="dlg-meta"><span class="pill">сайты</span><span class="pill">2016 — сейчас</span></div>
     <h3 id="p6t">Сайты для локального бизнеса</h3>
     <p class="case-lead">Сайты локального бизнеса, у которых одна задача — приносить звонок, а не быть красивой визиткой.</p>
     </div>
-    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
     <h4>shinamobil39.ru</h4>
     <p>Сайт выездного шиномонтажа в Калининграде: структура, тексты, вёрстка, базовая SEO-настройка, размещение на картах. Задача была простой — чтобы человек с пробитым колесом позвонил с первого экрана.</p>
     <img src="assets/shinamobil-site.webp" alt="Сайт shinamobil39.ru" loading="lazy">
-    <h4>skrepka-kld.ru</h4>
-    <p>Сайт сети магазинов «Скрепка»: администрирование, наполнение каталога, карточки на картах, фотографии и информация о компании.</p>
-    <img src="assets/skrepka-after-desktop.webp" alt="Новый сайт сети магазинов «Скрепка»" loading="lazy">
     <h4>Остальное</h4>
     <p>Ещё несколько одностраничников для местного бизнеса — их уже и не упомню все. Принцип один: сайт должен приносить звонок, а не быть красивой визиткой.</p>
     <h4>Ссылки</h4>
-    <p><a href="https://shinamobil39.ru/" target="_blank" rel="noopener">shinamobil39.ru</a> · <a href="https://skrepka-kld.ru/" target="_blank" rel="noopener">skrepka-kld.ru</a></p>
+    <p><a href="https://shinamobil39.ru/" target="_blank" rel="noopener">shinamobil39.ru</a></p>
+  </div>
   </div>
 </dialog>
 
-<dialog id="p7" aria-labelledby="p7t">
-  <div class="dlg-head has-cover">
+<dialog id="p7" class="case" aria-labelledby="p7t">
+  <div class="case-scroll">
+    <div class="case-topbar">
+      <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="dlg-head has-cover">
     <figure class="case-cover"><img src="assets/cover-stickers.svg" alt=""></figure>
     <div class="case-headin">
     <div class="dlg-meta"><span class="pill soft">собственный продукт</span><span class="pill">бета</span></div>
     <h3 id="p7t">Стикеры на заказ: бот + раскладка на печать</h3>
     <p class="case-lead">Продукт целиком: Telegram-бот, автоматическая раскладка и физическая печать стикеров.</p>
     </div>
-    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
     <h4>Что это</h4>
@@ -1060,17 +1089,21 @@ dialog{overflow:hidden}
     <p>Бот: <a href="https://t.me/realstickerbot" target="_blank" rel="noopener">@realstickerbot</a></p>
     <div class="note"><b>Что показывает:</b> продукт целиком — от интерфейса в мессенджере до программы подготовки печати и физического производства.</div>
   </div>
+  </div>
 </dialog>
 
-<dialog id="p8" aria-labelledby="p8t">
-  <div class="dlg-head has-cover">
+<dialog id="p8" class="case" aria-labelledby="p8t">
+  <div class="case-scroll">
+    <div class="case-topbar">
+      <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="dlg-head has-cover">
     <figure class="case-cover"><img src="assets/cover-omni.svg" alt=""></figure>
     <div class="case-headin">
     <div class="dlg-meta"><span class="pill soft">TECHNOTRONIKA</span><span class="pill">образование</span><span class="pill">2026</span></div>
     <h3 id="p8t">OMNI: кабинет преподавателя</h3>
     <p class="case-lead">Надстройка над Omni: расписание, студенты, журнал пары и AI-инструменты в одном окне.</p>
     </div>
-    <button class="dlg-close" data-close type="button" aria-label="Закрыть">✕</button>
   </div>
   <div class="dlg-body">
     <h4>Что это</h4>
@@ -1083,7 +1116,7 @@ dialog{overflow:hidden}
       <li><b>AI-пайплайн.</b> Запись или загрузка лекции → транскрипт → конспект → презентация → тест.</li>
       <li><b>Студенты.</b> Карточки с метриками, контактами, группами и экспортом в Excel.</li>
       <li><b>Домашние задания.</b> Выдача из пары: тема, срок, задание и материалы.</li>
-      <li><b>Контроль.</b> Акты для колледжа и вуза, скачивание в .docx, часы и ставки.</li>
+      <li><b>Контроль.</b> Акты для колледжа и вуза, скачивание в .docx, часы и ставки. Сумма считается по количеству пар и ставке, итог — за месяц.</li>
       <li><b>Материалы.</b> Методпакеты и справочники из Omni с кэшированием.</li>
     </ul>
     <p>Отдельная open-source версия этого пайплайна — <a href="https://github.com/otlejal/lecture_tool" target="_blank" rel="noopener">lecture_tool</a>: ставится локально и работает бесплатно.</p>
@@ -1130,10 +1163,13 @@ dialog{overflow:hidden}
 
     <h4>Результат</h4>
     <p>Преподаватель видит пары, студентов, журнал и AI-материалы в одном окне. Данные и действия синхронизированы с Omni, акты выгружаются в .docx, а оригинальная LMS остаётся источником данных.</p>
-
-    <h4>Ссылки</h4>
-    <p><a href="https://omni.dev.technotronika.com" target="_blank" rel="noopener">omni.dev.technotronika.com</a> — dev-кабинет (доступ по логину).<br><a href="https://omni.top-academy.ru" target="_blank" rel="noopener">omni.top-academy.ru</a> — оригинальная LMS.</p>
   </div>
+  </div>
+</dialog>
+
+<dialog id="lightbox" aria-label="Просмотр изображения">
+  <button class="dlg-close" data-close type="button" aria-label="Закрыть просмотр">✕</button>
+  <img id="lightboxImg" alt="">
 </dialog>
 
 <!-- ================= SCRIPTS ================= -->
@@ -1229,7 +1265,7 @@ dialog{overflow:hidden}
     if (lastFocus) { lastFocus.focus(); lastFocus = null; }
   }
 
-  document.querySelectorAll("dialog").forEach(function (d) {
+  document.querySelectorAll("dialog.case").forEach(function (d) {
     d.addEventListener("click", function (e) {
       if (e.target === d) closeDialog(d);
     });
@@ -1237,6 +1273,26 @@ dialog{overflow:hidden}
     var btn = d.querySelector("[data-close]");
     if (btn) btn.addEventListener("click", function () { closeDialog(d); });
   });
+
+  /* ---------- просмотр изображений ---------- */
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightboxImg");
+  if (lightbox && lightboxImg) {
+    var lightboxClose = lightbox.querySelector("[data-close]");
+    function closeLightbox() {
+      if (typeof lightbox.close === "function") lightbox.close(); else lightbox.removeAttribute("open");
+    }
+    document.querySelectorAll("dialog.case img").forEach(function (img) {
+      img.addEventListener("click", function (e) {
+        e.preventDefault();
+        lightboxImg.src = img.currentSrc || img.src;
+        lightboxImg.alt = img.alt || "";
+        if (typeof lightbox.showModal === "function") lightbox.showModal(); else lightbox.setAttribute("open", "");
+      });
+    });
+    if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+  }
 
   /* ---------- телефон ---------- */
   var phoneLink = document.getElementById("phoneLink");
