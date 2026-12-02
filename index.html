@@ -2,7 +2,7 @@
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Артур Шатравка — проекты и кейсы</title>
 <meta name="description" content="Портфолио Артура Шатравки: инфраструктура, разработка, безопасность и ИИ-агенты. Сооснователь TECHNOTRONIKA. Калининград.">
 <link rel="canonical" href="https://otlejal.github.io/portfolio/">
@@ -572,6 +572,7 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-ba
 }
 
 /* ============ project catalog ============ */
+html,body{touch-action:pan-x pan-y}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:clamp(20px,4vw,44px);align-items:center;padding:clamp(18px,4vw,34px) 0 clamp(26px,4vw,40px)}
 .eyebrow{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 10px}
 .hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.5rem,7vw,3.8rem);line-height:.96;letter-spacing:-.045em;margin:0 0 14px;color:var(--ink)}
@@ -675,12 +676,16 @@ dialog{overflow:hidden}
 .case-table td{color:var(--ink-2)}
 .case-table td:first-child{color:var(--muted);white-space:nowrap}
 .dlg-body img,.case-cover img{cursor:zoom-in}
-#lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible}
+#lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden;touch-action:none}
 #lightbox[open]{display:flex;align-items:center;justify-content:center}
 #lightbox::backdrop{background:rgba(4,6,12,.92);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-#lightbox img{display:block;max-width:94vw;max-height:88vh;max-height:88dvh;width:auto;height:auto;margin:auto;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-#lightbox .dlg-close{position:fixed;right:18px;top:18px;z-index:2;background-color:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
+#lightbox img{display:block;max-width:94vw;max-height:88vh;max-height:88dvh;width:auto;height:auto;margin:auto;border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6);touch-action:none;user-select:none;-webkit-user-drag:none;will-change:transform;transform-origin:center center;cursor:grab}
+#lightbox .dlg-close{position:fixed;right:18px;top:18px;z-index:3;background-color:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)}
 #lightbox .dlg-close:hover{background-color:#fff;color:#0A0C12}
+.lb-tools{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:4px;z-index:3;padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(10,12,18,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.lb-tools button{height:36px;min-width:36px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:#fff;font:600 17px/1 inherit;cursor:pointer}
+.lb-tools button:hover{background:rgba(255,255,255,.12)}
+.lb-tools [data-zoom="reset"]{font-family:var(--font-mono);font-size:10px;font-weight:400;letter-spacing:.05em;color:rgba(255,255,255,.72)}
 
 @media (max-width:680px){
   .hero{grid-template-columns:1fr;gap:18px;padding-bottom:clamp(22px,5vw,32px)}
@@ -1170,7 +1175,12 @@ dialog{overflow:hidden}
 
 <dialog id="lightbox" aria-label="Просмотр изображения">
   <button class="dlg-close" data-close type="button" aria-label="Закрыть просмотр">✕</button>
-  <img id="lightboxImg" alt="">
+  <img id="lightboxImg" alt="" draggable="false">
+  <div class="lb-tools">
+    <button type="button" data-zoom="out" aria-label="Уменьшить">−</button>
+    <button type="button" data-zoom="reset" aria-label="Сбросить масштаб">100%</button>
+    <button type="button" data-zoom="in" aria-label="Увеличить">+</button>
+  </div>
 </dialog>
 
 <!-- ================= SCRIPTS ================= -->
@@ -1179,6 +1189,10 @@ dialog{overflow:hidden}
   "use strict";
 
   var rootEl = document.documentElement;
+
+  /* ---------- блокировка масштабирования страницы ---------- */
+  document.addEventListener("gesturestart", function (e) { e.preventDefault(); }, { passive: false });
+  document.addEventListener("gesturechange", function (e) { e.preventDefault(); }, { passive: false });
 
   /* ---------- тема ---------- */
   var themeBtn = document.getElementById("themeBtn");
@@ -1280,19 +1294,115 @@ dialog{overflow:hidden}
   var lightboxImg = document.getElementById("lightboxImg");
   if (lightbox && lightboxImg) {
     var lightboxClose = lightbox.querySelector("[data-close]");
+    var lbScale = 1, lbX = 0, lbY = 0, lbW = 0, lbH = 0;
+    var LB_MAX = 5;
+    var lbPinchStart = 0, lbPinchScale = 1, lbPan = null, lbLastTap = 0;
+
+    function lbApply() {
+      lightboxImg.style.transform = "translate(" + lbX + "px," + lbY + "px) scale(" + lbScale + ")";
+    }
+    function lbClamp() {
+      if (lbScale < 1) lbScale = 1;
+      var vw = window.innerWidth, vh = window.innerHeight;
+      var sw = lbW * lbScale, sh = lbH * lbScale;
+      var maxX = Math.max(0, (sw - vw) / 2);
+      var maxY = Math.max(0, (sh - vh) / 2);
+      lbX = Math.min(maxX, Math.max(-maxX, lbX));
+      lbY = Math.min(maxY, Math.max(-maxY, lbY));
+      if (lbScale <= 1) { lbX = 0; lbY = 0; }
+    }
+    function lbReset() {
+      lbScale = 1; lbX = 0; lbY = 0;
+      lbApply();
+    }
+    function lbSetScale(next) {
+      lbScale = Math.min(LB_MAX, Math.max(1, next));
+      lbClamp(); lbApply();
+    }
+    function lbMeasure() {
+      lbW = lightboxImg.offsetWidth;
+      lbH = lightboxImg.offsetHeight;
+    }
+    function lbDistance(a, b) {
+      var dx = a.clientX - b.clientX, dy = a.clientY - b.clientY;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
     function closeLightbox() {
+      lbReset();
       if (typeof lightbox.close === "function") lightbox.close(); else lightbox.removeAttribute("open");
     }
+
+    lightboxImg.addEventListener("load", function () { lbMeasure(); lbReset(); });
+    if (lightboxImg.complete) lbMeasure();
+
     document.querySelectorAll("dialog.case img").forEach(function (img) {
       img.addEventListener("click", function (e) {
         e.preventDefault();
         lightboxImg.src = img.currentSrc || img.src;
         lightboxImg.alt = img.alt || "";
+        lbReset();
         if (typeof lightbox.showModal === "function") lightbox.showModal(); else lightbox.setAttribute("open", "");
+        if (lightboxImg.complete) {
+          requestAnimationFrame(function () { lbMeasure(); lbReset(); });
+        }
       });
     });
+
+    lightboxImg.addEventListener("touchstart", function (e) {
+      if (e.touches.length === 2) {
+        lbPinchStart = lbDistance(e.touches[0], e.touches[1]);
+        lbPinchScale = lbScale;
+        lbPan = null;
+      } else if (e.touches.length === 1 && lbScale > 1) {
+        lbPan = { x: e.touches[0].clientX, y: e.touches[0].clientY, tx: lbX, ty: lbY };
+      }
+    }, { passive: false });
+
+    lightboxImg.addEventListener("touchmove", function (e) {
+      if (e.touches.length === 2 && lbPinchStart) {
+        e.preventDefault();
+        var d = lbDistance(e.touches[0], e.touches[1]);
+        lbScale = Math.min(LB_MAX, Math.max(1, lbPinchScale * (d / lbPinchStart)));
+        lbClamp(); lbApply();
+      } else if (e.touches.length === 1 && lbScale > 1 && lbPan) {
+        e.preventDefault();
+        lbX = lbPan.tx + (e.touches[0].clientX - lbPan.x);
+        lbY = lbPan.ty + (e.touches[0].clientY - lbPan.y);
+        lbClamp(); lbApply();
+      }
+    }, { passive: false });
+
+    lightboxImg.addEventListener("touchend", function (e) {
+      if (e.touches.length < 2) lbPinchStart = 0;
+      if (e.touches.length === 0) lbPan = null;
+      if (e.touches.length === 0 && e.changedTouches.length === 1) {
+        var now = Date.now();
+        if (now - lbLastTap < 300) {
+          if (lbScale > 1) lbReset(); else lbSetScale(2.5);
+          lbLastTap = 0;
+        } else {
+          lbLastTap = now;
+        }
+      }
+    }, { passive: true });
+
+    lightbox.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      lbSetScale(lbScale + (e.deltaY < 0 ? 0.5 : -0.5));
+    }, { passive: false });
+
+    lightbox.querySelectorAll("[data-zoom]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var z = b.getAttribute("data-zoom");
+        if (z === "in") lbSetScale(lbScale + 0.5);
+        else if (z === "out") lbSetScale(lbScale - 0.5);
+        else lbReset();
+      });
+    });
+
     if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", function (e) { if (e.target === lightbox) closeLightbox(); });
+    lightbox.addEventListener("close", function () { lbReset(); });
   }
 
   /* ---------- телефон ---------- */
