@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d">
+  <title id="t">Lecture tool — лекционный помощник</title>
+  <desc id="d">Запись лекции, транскрипт, конспект, слайды и тест. Локально, бесплатно, open source.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070A14"/>
+      <stop offset=".55" stop-color="#0B1224"/>
+      <stop offset="1" stop-color="#141C3A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".82" cy=".18" r=".72">
+      <stop offset="0" stop-color="#9FB0FF" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#9FB0FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <g stroke="#9FB0FF" stroke-opacity=".08">
+    <path d="M0 560H1200"/>
+    <path d="M0 610H1200"/>
+  </g>
+  <g fill="#9FB0FF">
+    <rect x="820" y="300" width="12" height="60" rx="6" opacity=".18"/>
+    <rect x="846" y="270" width="12" height="120" rx="6" opacity=".28"/>
+    <rect x="872" y="310" width="12" height="40" rx="6" opacity=".18"/>
+    <rect x="898" y="240" width="12" height="180" rx="6" opacity=".55"/>
+    <rect x="924" y="285" width="12" height="90" rx="6" opacity=".22"/>
+    <rect x="950" y="255" width="12" height="150" rx="6" opacity=".35"/>
+    <rect x="976" y="295" width="12" height="70" rx="6" opacity=".20"/>
+    <rect x="1002" y="230" width="12" height="200" rx="6" opacity=".55"/>
+    <rect x="1028" y="275" width="12" height="110" rx="6" opacity=".30"/>
+    <rect x="1054" y="250" width="12" height="160" rx="6" opacity=".45"/>
+    <rect x="1080" y="290" width="12" height="80" rx="6" opacity=".22"/>
+    <rect x="1106" y="265" width="12" height="130" rx="6" opacity=".32"/>
+    <rect x="1132" y="305" width="12" height="50" rx="6" opacity=".18"/>
+  </g>
+  <text x="80" y="118" fill="#9FB0FF" font-family="'JetBrains Mono', Consolas, monospace" font-size="16" letter-spacing="4">OPEN SOURCE · LOCALLY</text>
+  <text x="80" y="330" fill="#F4F3EE" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="112" font-weight="700" letter-spacing="-4">Lecture tool</text>
+  <text x="80" y="398" fill="#C3C9D3" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="28">лекционный помощник</text>
+  <line x1="80" y1="470" x2="520" y2="470" stroke="#9FB0FF" stroke-width="2" stroke-linecap="round"/>
+  <text x="80" y="508" fill="#8A92A0" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif" font-size="20">запись · транскрипт · конспект · слайды · тест</text>
+</svg>
